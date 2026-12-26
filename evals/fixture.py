@@ -29,6 +29,7 @@ def setup(memory=None, plugins=(), settings=None, claude_md=None, sessions=0, co
         text = (description + " ").ljust(size * 3 - len(name), "x")
         write(root / f"skills/{name}/SKILL.md", f"---\nname: {name}\ndescription: {text}\n---\n{description}\n")
         if hook:
+            write(root / "guard.py", "# made-up safety check, does nothing\n")
             write(root / "hooks/hooks.json", {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [
                 {"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/guard.py"}]}]}})
     write(CONFIG / "plugins/installed_plugins.json", {"plugins": installed})

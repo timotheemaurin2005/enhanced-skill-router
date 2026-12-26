@@ -1,3 +1,5 @@
 __pycache__/
 .DS_Store
 evals/results/
+tsconfig.json
+.claude-plugin/types/

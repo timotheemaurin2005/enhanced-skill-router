@@ -51,19 +51,24 @@ You can ask for one part only:
 
 ## Read the report
 
-**Needs covered.** Each need is something you do repeatedly, with its evidence.
+The report is short on purpose:
 
-- **Covered**: you have something for it and use it.
-- **Covered, unused**: you have something for it but it has no recorded use. Try it before adding anything.
-- **Missing**: nothing you have does it.
+- **The answer**: one sentence on whether your setup suits what you do.
+- **What to do**: up to 3 suggestions, most useful first. Each says why, and how to undo it. "Nothing to change" is a good result.
+- **Also checked**: what was fine.
+- **A question**: say yes and Claude does it for you. Nothing changes until you do.
 
-**Fix.** Hooks that failed, and when they last did. An old date may mean it is already fixed.
+Before saying yes to something new, check that the reason matches your work, and look for a warning such as "not reviewed".
 
-**Switch off.** Items with no recorded use. "Tokens per session" is what they add to every session just by being on. Small numbers are not worth much effort. Keep anything that protects you, such as a safety hook, even if it looks unused.
+### Ask for the details
 
-**Add.** Up to 5 suggestions. Check three things before saying yes: the evidence matches your work, the review status, and any condition such as a license or privacy note. "Nothing to add" is a good result.
+Say "show me the details", or ask about one area. You then get the numbers behind the advice:
 
-**Token use.** Totals for the last 30 days. Cached context is re-read at a much lower price than new input, so a large number there is not a problem by itself.
+- **Needs**: what you do repeatedly. **Covered** means you have something for it and use it. **Covered but unused** means you have something but it has no recorded use, so try it before adding more. **Missing** means nothing you have does it.
+- **Broken**: hooks that failed, and when they last did. An old date may mean it is already fixed.
+- **Switch off**: items with no recorded use, and the tokens they add to every session. Small numbers are not worth much effort. Keep anything that protects you, even if it looks unused.
+- **Context**: see [Use your context well](#use-your-context-well).
+- **Token use**: totals for the last 30 days. Context that is read again costs much less than new input, so a large number there is not a problem by itself.
 
 ## Apply changes and undo them
 
@@ -107,6 +112,7 @@ claude plugin install setup-check@setup-check --config coach=true
 
 Start a new session. From then on:
 
+- **While you type** (terminal only), a fitting skill appears under your prompt. Press the down arrow to choose it, then Tab to add it after your words. Nothing is sent until you press Enter. If nothing clearly fits, nothing appears.
 - When you send a prompt, Claude checks it against your skills and tools before starting. If one fits, it uses it and the reply opens with a line such as "**Using:** `pdf`, which reads and edits PDF files."
 - If only you can do the faster thing, the reply opens with "**Tip:**" and the exact command. Claude carries on without waiting.
 - If a faster way only becomes clear later, the reply ends with one line such as "**Faster next time:** type `/code-review` before you commit."
@@ -115,7 +121,12 @@ Start a new session. From then on:
 
 You may see a label such as `<!-- task: weekly report -->` at the end of a reply in the terminal. That is how tasks are counted.
 
-The tip appears once you press send, not while you type: Claude Code does not let add-ons read an unfinished prompt. To look for yourself while typing, enter `/` and the first letters of a skill or command.
+**About suggestions while you type**
+
+- They need a recent Claude Code in a terminal. They were tested on version 2.1.358. The desktop app does not show them yet, so there you get the "**Using:**" line after you press send.
+- Your unfinished prompt stays in memory on your computer. It is not saved, logged or sent anywhere, and suggestions use no tokens.
+- They match words, not meaning, so a skill with an unclear description can be missed. You can always type `/` and the first letters of a skill yourself.
+- The plugin counts how often each skill is used, by name only, to choose between equal matches.
 
 The coach adds about 700 tokens per session and 60 per prompt. To turn it off, run the same command with `coach=false`. The labels are in `~/.claude/plugins/data`, in the folder starting with `setup-check`. Delete the file there to start the count again.
 

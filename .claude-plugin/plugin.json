@@ -9,7 +9,7 @@
     "coach": {
       "type": "boolean",
       "title": "Turn on the coach",
-      "description": "When you send a prompt, Claude names the skill that fits and uses it, points out faster ways, and offers to turn tasks you repeat in 3 or more sessions into personal skills. Stores short task labels on this computer, never your prompts.",
+      "description": "Suggests a fitting skill while you type (terminal only). When you send a prompt, Claude names the skill that fits and uses it, points out faster ways, and offers to turn tasks you repeat in 3 or more sessions into personal skills. Stores short task labels on this computer, never your prompts.",
       "default": false
     }
   }

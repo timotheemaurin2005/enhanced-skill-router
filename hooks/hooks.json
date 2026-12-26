@@ -1,5 +1,8 @@
 {
   "description": "Optional coach. Does nothing unless the coach option is on.",
+  "modules": [
+    "./suggest.ts"
+  ],
   "hooks": {
     "SessionStart": [
       {

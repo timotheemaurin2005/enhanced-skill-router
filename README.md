@@ -1,8 +1,12 @@
 # Setup Check
 
-A Claude Code plugin that checks whether your setup fits how you work. It compares your memory and real usage with your installed plugins, skills, connectors and hooks, then suggests what to add, switch off or fix. It changes only what you pick.
+A Claude Code plugin that tells you whether your setup fits how you work, and how to improve it.
 
-## Use
+It compares your memory and real usage with the plugins, skills, connectors and hooks you have installed. Then it suggests what to add, switch off or fix. It changes only what you pick.
+
+## Start in two minutes
+
+You need [Claude Code](https://code.claude.com/docs/en/overview) (terminal or the desktop Code tab) and Python 3.9 or later.
 
 ```bash
 claude plugin marketplace add timotheemaurin2005/setup-check
@@ -12,67 +16,43 @@ claude plugin marketplace add timotheemaurin2005/setup-check
 claude plugin install setup-check@setup-check
 ```
 
-Start a new session and type `/setup-check:setup-check`, or ask "is my Claude setup right for me?". Needs Python 3.9+ and Claude Code (terminal or the desktop Code tab).
+Start a new session and type:
 
-## What you get
-
-- **Needs covered**: what you do repeatedly, and whether something installed handles it.
-- **Fix**: hooks that fail.
-- **Switch off**: plugins with no recorded use, and items loaded twice, with an estimated token cost.
-- **Add**: up to 5 suggestions, each with the evidence, review status and repo link.
-- **GitHub repos**: matches from a [log of 20 useful repos](REPOS.md), such as ponytail and unslop, only where one fits your work and you don't have it yet.
-- **Storage**: free disk space and what plugins take up, so large tools are flagged before you install them.
-- **Token use**: tokens per prompt, context per request, errors and repeat reads over the last 30 days.
-
-## The coach (off by default)
-
-The check above runs when you ask. The coach works while you do:
-
-- **Uses what you have**: Claude picks a fitting skill or tool without being asked.
-- **Shows a faster way**: when it would clearly help, a reply ends with one "Faster next time" line, such as a slash command, a hook, plan mode or a clearer request.
-- **Turns habits into skills**: when you do the same kind of task in 3 or more sessions and no skill covers it, Claude writes a personal skill for it and tells you. Claude Code may ask you to approve saving the file. Delete its folder in `~/.claude/skills` to undo it. Hooks are shown to you first, because they run on their own.
-
-```bash
-claude plugin install setup-check@setup-check --config coach=true
+```
+/setup-check:setup-check
 ```
 
-It adds about 700 tokens per session and 60 per prompt. It saves only a short label per task, such as "weekly report", with the date and session id, in `~/.claude/plugins/data`. Claude writes the labels, and is told to keep names out of them.
+You can also just ask "is my Claude setup right for me?". The [user guide](GUIDE.md) explains the report and every option.
 
-## The repo log
+## What it does
 
-[REPOS.md](REPOS.md) is refreshed every Monday by a GitHub Action: stars, license, size, last push, and whether a repo was archived, moved or deleted. The Action also lists popular new repos as candidates. Those are never suggested until someone checks them and adds them to [repos.json](skills/setup-check/repos.json). Being in the log is not a security review.
-
-Updates reach you when you run these two commands:
-
-```bash
-claude plugin marketplace update setup-check
-```
-
-```bash
-claude plugin update setup-check@setup-check
-```
-
-To get them automatically, run `/plugin`, open Marketplaces, select setup-check and turn on auto-update.
+| | What you get |
+|---|---|
+| **Fit** | What you do repeatedly, and whether something you have covers it |
+| **Fix** | Hooks that fail |
+| **Switch off** | Plugins with no recorded use, and items loaded twice, with their token cost |
+| **Add** | Up to 5 suggestions with the evidence, including matches from a [log of 20 GitHub repos](REPOS.md) |
+| **Context** | What fills your context window before and during sessions, and what to trim |
+| **Storage** | A warning when disk space is short or a suggested tool is large |
+| **Coach** (optional) | While you work, Claude uses fitting skills, points out faster ways, and turns repeated tasks into skills |
 
 ## Privacy
 
-- The scan reads local files, makes no network calls and has no telemetry.
+- The scan runs on your computer and has no telemetry. It makes no network calls itself. To see what fills your context, it asks Claude Code for `/context`, which does not call the model.
 - It reads session logs to count things. It never outputs prompt text, tool inputs, connector settings or hook commands.
-- Claude reads your memory files and `CLAUDE.md` to work out your needs, as part of your normal session. It asks before reading other projects' memory.
-
-## What it does not tell you
-
-- **Accuracy.** Everyday sessions have no answer key, so nobody can read accuracy from the logs. The report shows friction instead (errors, interruptions, repeat reads) and labels it that way. To measure whether a plugin improves results, use [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals), which runs the same task with and without it.
-- **A score against other people.** The same task can cost [twice as many tokens from one run to the next](https://arxiv.org/abs/2604.22750), and [token spend does not measure the value of work](https://arxiv.org/abs/2611.13396).
+- Claude reads your memory files and `CLAUDE.md` as part of your normal session. It asks before reading other projects' memory, and is told never to open settings files, because they can hold keys.
+- The coach stores a short label per task, such as "weekly report", with the date and session id. It does not store prompts.
 
 ## Limits
 
-- Token costs per plugin are estimates, within about 25% of `claude plugin details` when checked.
-- Use counts come from Claude Code's own counters, which are undocumented and may miss some uses.
-- Suggestions come from the plugin catalogs Claude Code has cached on your machine. Most directory listings are not reviewed; the report says which.
-
-- Early version, tested on macOS only. The step that applies your picks has not been tested end to end.
-- In three small eval scenarios with ready-made scan results, Claude without the plugin did as well on two. On the third (leaving a good setup alone) it scored 0 of 3, against 3 of 3 with the plugin after one wording fix. That is too few runs to claim better advice; the plugin's main job is collecting the facts.
+- **It does not measure accuracy.** Everyday sessions have no answer key. It reports errors, interruptions and repeat reads instead. To test whether a plugin improves results, use [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals).
+- **It gives no score against other people.** The same task can cost [twice as many tokens from one run to the next](https://arxiv.org/abs/2604.22750), and [token spend does not measure the value of work](https://arxiv.org/abs/2611.13396).
+- **It shows how big things are, not whether Claude needed them.** Sizes inside sessions are rough estimates.
+- **Suggestions vary between runs**, and thin memory gives thin advice.
+- **A listing is not a security review.** The report says which plugins are not reviewed.
+- **Counters can miss some uses.** They are Claude Code's own and undocumented.
+- **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested, and so is applying your picks end to end.
+- **No proof yet that it beats asking Claude directly.** In three small scenarios with ready-made scan results, Claude without the plugin did as well on two. On the third, leaving a good setup alone, it scored 0 of 3 against 3 of 3 with the plugin, after one wording fix. The plugin's main job is collecting the facts.
 
 ## Develop
 
@@ -80,8 +60,20 @@ To get them automatically, run `/plugin`, open Marketplaces, select setup-check 
 python3 -m unittest discover tests
 ```
 
-Evals call the model on your plan and need Claude Code 2.1.269+:
+Evals call the model on your plan and need Claude Code 2.1.269 or later:
 
 ```bash
 claude plugin eval . --runs 1
 ```
+
+| Path | What it is |
+|---|---|
+| `skills/setup-check/SKILL.md` | The instructions Claude follows |
+| `skills/setup-check/scripts/scan.py` | The local scan |
+| `skills/setup-check/scripts/coach.py`, `hooks/` | The optional coach |
+| `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
+| `scripts/refresh_repos.py` | The Monday refresh, run by GitHub Actions |
+
+To suggest a repo for the log, open an issue saying what it does and who it helps.
+
+MIT license.

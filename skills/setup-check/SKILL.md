@@ -1,6 +1,6 @@
 ---
 name: setup-check
-description: Check whether the user's Claude Code setup fits how they work. Compares their memory, CLAUDE.md and real usage counts with their installed plugins, skills, connectors and hooks, then suggests what to add (including good GitHub repos), switch off or fix. Use when the user asks if their setup is optimal, which plugins, skills, connectors, MCP servers or hooks they should use, what they can remove, or why they burn so many tokens.
+description: Check whether the user's Claude Code setup fits how they work. Compares their memory, CLAUDE.md and real usage counts with their installed plugins, skills, connectors and hooks, and checks how well the context window is used, then suggests what to add (including good GitHub repos), switch off or fix. Use when the user asks if their setup is optimal, which plugins, skills, connectors, MCP servers or hooks they should use, what they can remove, why they burn so many tokens, or what fills their context.
 ---
 
 # Setup check
@@ -16,6 +16,14 @@ python3 "<skill-dir>/scripts/scan.py"
 ```
 
 Run it from the project folder, exactly as written.
+
+Then get what loads before the first prompt. This asks Claude Code for `/context` and does not call the model:
+
+```bash
+python3 "<skill-dir>/scripts/scan.py" context
+```
+
+If it returns null, or the user works in the desktop app, which can load more than the terminal, invite them to type `/context` there too.
 
 Then read the files under `memory.this_project` and `memory.instructions`. If `other_projects_with_memory` is above 0, mention it at the end of the report; read those only if the user says yes.
 
@@ -57,8 +65,13 @@ Keep it to one screen, in plain words, in this order. Leave out a section that h
 3. **Switch off**: enabled items with 0 uses and no matching need, with their estimated tokens per session. Also anything loaded twice: `same_name_in_several_places`, or the same skill under two names in your own skill list. Same name does not prove same content, so compare descriptions.
 4. **Add**: at most 5. For each: what it does, the evidence, context cost if known, review status, repo link. For a repo from the log: "in the Setup Check log, not a security review", the date in `facts_checked`, and disk space.
 5. **Storage**: only if `disk_free_gb` is under 10, `plugins_mb` is over 1000, or a suggestion has `files_mb` over 50. Installed plugins can take 2 to 4 times `files_mb`, because Claude Code keeps more than one copy. When space is short, prefer the smaller tool that does the job. Session logs hold the user's history: never suggest deleting them just to save space.
-6. **Token use**: dates covered, prompts, output per prompt, average context per request, and friction (errors, interruptions, repeat reads). `tool_errors` and `hook_failures` are separate counts: never explain one with the other. Give a cause only if you checked it.
-7. **Prompting**: at most 2 tips, only where the numbers support them.
+6. **Context**: how well the window is used. Give one plain sentence as the verdict, then at most 3 changes, biggest saving first.
+   - **Before the first prompt**: `loaded_at_start`, as a share of `window`, and its largest parts. Large `memory_files` can be shortened, or moved into a skill that loads only when needed. "Deferred" categories and `connector_tools_if_all_loaded` are not in the window until used, so do not count them as a cost: removing a connector saves only its names and instructions.
+   - **During sessions**: `median_fullest_point_per_session`, `auto_compactions`, and `percent_of_context_read_that_was_there_at_the_start`. Repeated compaction means long sessions lose detail: suggest `/clear` between topics, or `/compact` with a note on what to keep.
+   - **What filled it**: the largest tools in `estimated_tool_result_tokens_by_tool`, and `tool_results_over_10k_tokens`. Suggest narrower searches, smaller pages, or a subagent that returns only the answer.
+   - The logs show size, not whether Claude needed something. Say "large" or "loaded but unused", never "wasted", except for `estimated_tokens_in_repeat_reads`.
+7. **Token use**: dates covered, prompts, output per prompt, average context per request, and friction (errors, interruptions, repeat reads). `tool_errors` and `hook_failures` are separate counts: never explain one with the other. Give a cause only if you checked it.
+8. **Prompting**: at most 2 tips, only where the numbers support them.
 
 Rules:
 - No evidence, no suggestion. "Nothing to change" is a good result; say it plainly.
@@ -72,7 +85,7 @@ Rules:
 - Label "not reviewed" results clearly and suggest one only when nothing reviewed fits.
 - If memory is thin, say the advice is thin for that reason and ask what else they do often. Do not guess examples of work, tools or connectors they might need.
 
-If `repeated_tasks` is empty, say in one line that the coach may be off, and how to turn it on: `claude plugin install setup-check@setup-check --config coach=true`.
+If `coach_on` is false, say in one line that the coach is off, and how to turn it on: `claude plugin install setup-check@setup-check --config coach=true`.
 
 ## 4. Apply only what the user picks
 

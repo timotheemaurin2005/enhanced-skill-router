@@ -9,6 +9,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SCAN = Path(__file__).parents[1] / "skills/setup-check/scripts/scan.py"
+sys.path.insert(0, str(SCAN.parent))
+import scan  # noqa: E402
+
 SECRET, PROMPT = "sk-planted-secret", "planted prompt text"
 CONNECTOR = "11111111-2222-3333-4444-555555555555"
 
@@ -69,6 +72,8 @@ class ScanTest(unittest.TestCase):
             reply("r1", tool("t2", "Bash", command=SECRET), output=20),  # same request, later line
             result("t2", SECRET, bad=True),
             reply("r2", tool("t3", "Read", file_path="/x")),             # repeat
+            reply("r2", tool("t7", "Read", file_path="/a.png")),
+            reply("r2", tool("t8", "Read", file_path="/a.png")),         # screenshots get remade: not counted
             reply("r2", tool("t4", "Edit", file_path="/x")),
             reply("r2", tool("t5", "Read", file_path="/x")),             # after an edit: fine
             result("t4", "The user doesn't want to proceed", bad=True),
@@ -86,7 +91,7 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(use["tokens"], {"fresh_input": 2, "cache_write": 0, "cache_read": 198, "output": 30})
         self.assertEqual(use["connector_calls"], {"Mail": 1})
         self.assertEqual(use["friction"], {
-            "tool_calls": 6, "tool_errors": 1, "tool_errors_by_tool": {"Bash": 1}, "denied_by_user": 1,
+            "tool_calls": 8, "tool_errors": 1, "tool_errors_by_tool": {"Bash": 1}, "denied_by_user": 1,
             "interrupted_by_user": 1, "repeat_reads_of_unchanged_files": 1})
 
     def test_old_records_are_outside_the_window(self):
@@ -114,6 +119,9 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(setup["same_name_in_several_places"], {"notes": ["a@m", "user"]})
         self.assertEqual(setup["configured_connectors"], ["db"])
         self.assertEqual(setup["hooks_in_settings"], {"Stop": 1})
+        self.assertFalse(self.run_scan()["coach_on"])
+        self.write("settings.json", {"pluginConfigs": {"setup-check@setup-check": {"options": {"coach": True}}}})
+        self.assertTrue(self.run_scan()["coach_on"])
 
     def test_memory_found_from_a_subfolder_with_a_space(self):
         slug = "".join(c if c.isascii() and c.isalnum() else "-" for c in str(self.project))
@@ -151,6 +159,51 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(have["obra/superpowers"], [])
         self.assertEqual(out["storage"]["largest_plugin_folders_mb"], {"plugins/cache/ponytail/ponytail": 2.0})
         self.assertGreater(out["storage"]["disk_free_gb"], 0)
+
+    def test_context_use(self):
+        def reply(request, context, *content, **extra):
+            return {"type": "assistant", "requestId": request, "message": {
+                "content": list(content), "usage": {"cache_read_input_tokens": context, "output_tokens": 1}}, **extra}
+
+        def read(id):
+            return {"type": "tool_use", "id": id, "name": "Read", "input": {"file_path": "/x"}}
+
+        def result(id, size):
+            return {"type": "user", "message": {"content": [
+                {"type": "tool_result", "tool_use_id": id, "content": [{"type": "text", "text": "x" * size}]}]}}
+
+        self.log(reply("r1", 100, read("a")), result("a", 48_000), reply("r2", 300, read("b")), result("b", 4_000),
+                 reply("side", 9_999, isSidechain=True),  # a subagent has its own context
+                 {"type": "system", "subtype": "compact_boundary",
+                  "compactMetadata": {"trigger": "auto", "preTokens": 300, "postTokens": 50}},
+                 reply("r3", 100))
+        self.assertEqual(self.run_scan()["usage"]["context_use"], {
+            "median_tokens_at_first_request": 100, "percent_of_context_read_that_was_there_at_the_start": 60,
+            "median_fullest_point_per_session": 300, "fullest_point": 300,
+            "auto_compactions": 1, "tokens_dropped_by_compaction": 250,
+            "estimated_tool_result_tokens": 13_000, "estimated_tool_result_tokens_by_tool": {"Read": 13_000},
+            "tool_results_over_10k_tokens": {"Read": 1}, "estimated_tokens_in_repeat_reads": 1_000})
+
+    def test_context_report_is_shortened(self):
+        text = """## Context Usage
+**Tokens:** 65.9k / 400k (16%)
+### Estimated usage by category
+| Category | Tokens | Percentage |
+|----------|--------|------------|
+| Skills | 10k | 2.5% |
+### MCP Tools
+| Tool | Server | Tokens |
+|------|--------|--------|
+| mcp__a__x | mail | 153 |
+| mcp__a__y | mail | 1.2k |
+### Memory Files
+| Type | Path | Tokens |
+|------|------|--------|
+| User | /u/CLAUDE.md | 8.1k |"""
+        self.assertEqual(scan.parse_context(text), {
+            "loaded_at_start": 65_900, "window": 400_000, "categories": {"Skills": 10_000},
+            "connector_tools_if_all_loaded": {"mail": 1_353}, "memory_files": {"/u/CLAUDE.md": 8_100}})
+        self.assertIsNone(scan.parse_context("Unknown command"))
 
 
 if __name__ == "__main__":

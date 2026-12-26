@@ -1,0 +1,145 @@
+# User guide
+
+- [Run your first check](#run-your-first-check)
+- [Read the report](#read-the-report)
+- [Apply changes and undo them](#apply-changes-and-undo-them)
+- [Use your context well](#use-your-context-well)
+- [Turn on the coach](#turn-on-the-coach)
+- [Use the repo log](#use-the-repo-log)
+- [Update, switch off or remove](#update-switch-off-or-remove)
+- [If something goes wrong](#if-something-goes-wrong)
+
+## Run your first check
+
+1. Install the plugin with the two commands in the [README](README.md#start-in-two-minutes), then start a new session.
+2. Open the project you use most. The check reads that project's memory and `CLAUDE.md`.
+3. Type `/setup-check:setup-check`.
+4. Claude may ask to run two local Python commands. The first scans your setup. The second asks Claude Code what fills your context.
+
+It usually takes about a minute and uses your plan like any other request. Once a month is enough, or after you install several things.
+
+You can ask for one part only:
+
+| Ask | You get |
+|---|---|
+| "Which plugins can I switch off?" | Unused items and what they cost |
+| "What is filling my context?" | The context section |
+| "Is there a good repo for making diagrams?" | A match from the repo log or plugin catalogs |
+| "Report only, don't change anything" | The full report, with no changes |
+
+**The advice is only as good as your memory.** If the report says it is thin, tell Claude what you do often, for example: "Remember that I write a sales report every Monday."
+
+## Read the report
+
+**Needs covered.** Each need is something you do repeatedly, with its evidence.
+
+- **Covered**: you have something for it and use it.
+- **Covered, unused**: you have something for it but it has no recorded use. Try it before adding anything.
+- **Missing**: nothing you have does it.
+
+**Fix.** Hooks that failed, and when they last did. An old date may mean it is already fixed.
+
+**Switch off.** Items with no recorded use. "Tokens per session" is what they add to every session just by being on. Small numbers are not worth much effort. Keep anything that protects you, such as a safety hook, even if it looks unused.
+
+**Add.** Up to 5 suggestions. Check three things before saying yes: the evidence matches your work, the review status, and any condition such as a license or privacy note. "Nothing to add" is a good result.
+
+**Token use.** Totals for the last 30 days. Cached context is re-read at a much lower price than new input, so a large number there is not a problem by itself.
+
+## Apply changes and undo them
+
+Claude asks which items you want and changes only those. Plugin changes take effect in a new session.
+
+| Change | How to undo it |
+|---|---|
+| Plugin switched off | `claude plugin enable NAME` |
+| Plugin added | `claude plugin disable NAME` |
+| Hook added | Ask Claude to remove it from your settings |
+| Skill made by the coach | Delete its folder in `~/.claude/skills` |
+
+Items that come from claude.ai are switched off in your claude.ai settings. You always sign in to connectors yourself.
+
+## Use your context well
+
+The context window is everything Claude can see at once: instructions, tools, files, command output and your conversation. When it gets nearly full, Claude Code summarizes older parts, which is called compaction, and details can get lost.
+
+To look yourself, type `/context` in any session. Setup Check adds what `/context` cannot show: how your past sessions went.
+
+| The report says | What to do |
+|---|---|
+| A lot is loaded before your first prompt | Shorten `CLAUDE.md`. Move rules you rarely need into a skill, which loads only when used. Switch off unused plugins. |
+| Sessions were compacted often | Type `/clear` when you change topic. Within one topic, type `/compact` and say what to keep. |
+| One tool fills most of it | Ask for less: "show only the failing tests", "list 20 emails, subject only". |
+| Many results over 10,000 tokens | Ask Claude to use a subagent for wide searches, so only the answer comes back. |
+| Unchanged files were read again | Usually a sign of a long session. Start a new one. |
+
+Two things people often misread:
+
+- **"Deferred" tools are not using space.** They load only when needed, so removing a connector saves little.
+- **Large is not the same as useless.** The logs show how big something was, not whether Claude needed it.
+
+## Turn on the coach
+
+The coach is off by default. It works while you do, instead of waiting for you to ask.
+
+```bash
+claude plugin install setup-check@setup-check --config coach=true
+```
+
+Start a new session. From then on:
+
+- Claude picks a fitting skill or tool without being asked.
+- When it would clearly help, a reply ends with one line such as "**Faster next time:** type `/code-review` before you commit."
+- When you have done the same kind of task in 3 or more sessions and no skill covers it, Claude writes a skill for it and tells you. Claude Code may ask you to approve saving it. Read it once before you rely on it.
+- If something should happen every time, such as a check after each edit, Claude shows you a hook and waits for your yes.
+
+You may see a label such as `<!-- task: weekly report -->` at the end of a reply in the terminal. That is how tasks are counted.
+
+The coach adds about 500 tokens per session and 50 per prompt. To turn it off, run the same command with `coach=false`. The labels are in `~/.claude/plugins/data`, in the folder starting with `setup-check`. Delete the file there to start the count again.
+
+## Use the repo log
+
+[REPOS.md](REPOS.md) lists 20 GitHub repos, with what each does, who it fits, and any catch. The check suggests one only if it fits a need you have and you don't already have something for it.
+
+A GitHub Action refreshes stars, license, size and last push every Monday, and flags repos that were archived, moved, deleted or left inactive. It also lists popular repos nobody has checked yet. Those are never suggested.
+
+Being in the log means its README was read, not that its code was checked for security. Plugins can run code on your computer, so look at a repo before you install it.
+
+## Update, switch off or remove
+
+Update with these two commands, then start a new session:
+
+```bash
+claude plugin marketplace update setup-check
+```
+
+```bash
+claude plugin update setup-check@setup-check
+```
+
+To update automatically, run `/plugin` in a terminal session, open Marketplaces, select setup-check and turn on auto-update.
+
+Switch it off:
+
+```bash
+claude plugin disable setup-check@setup-check
+```
+
+Remove it:
+
+```bash
+claude plugin uninstall setup-check@setup-check
+```
+
+## If something goes wrong
+
+| Problem | Try |
+|---|---|
+| `/setup-check:setup-check` is not found | Start a new session. Then run `claude plugin list` and check that it is enabled. |
+| "python3: command not found" | Install Python 3.9 or later. |
+| The report says "unknown" | Claude Code has not recorded that yet, or stores it differently in your version. It does not mean zero. |
+| The context part is missing | Type `/context` in your session and ask Claude to explain it. |
+| The desktop app shows more context than the report | The report measures the terminal version. The desktop app can load more tools. Type `/context` there. |
+| The coach does nothing | Check that you started a new session after turning it on. It stays quiet for small tasks and questions. |
+| A suggestion looks wrong | Say why. If it is about how you work, ask Claude to remember it, so the next check knows. |
+
+Still stuck? [Open an issue](https://github.com/timotheemaurin2005/setup-check/issues). Leave out private details: reports can mention your projects.

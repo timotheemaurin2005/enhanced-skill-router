@@ -16,6 +16,8 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from coach import counts
+
 CUSTOM = os.environ.get("CLAUDE_CONFIG_DIR")
 CONFIG = Path(CUSTOM) if CUSTOM else Path.home() / ".claude"
 STATE = (CONFIG if CUSTOM else Path.home()) / ".claude.json"
@@ -295,6 +297,15 @@ def repo_log(setup):
          "installed_as": sorted(set().union(*(have.get(n, set()) for n in r["names"])))} for r in log["repos"]]}
 
 
+def repeated_tasks():
+    """Task labels the optional coach recorded, with the number of sessions. Empty when the coach is off or new."""
+    seen = {}
+    for f in CONFIG.glob("plugins/data/setup-check*/tasks.jsonl"):
+        for label, sessions in counts(f).items():
+            seen[label] = seen.get(label, 0) + sessions
+    return dict(sorted(((t, n) for t, n in seen.items() if n > 1), key=lambda x: -x[1])[:25])
+
+
 def repo_link(source):
     if not isinstance(source, dict):
         return None
@@ -355,6 +366,7 @@ def main():
         project = Path(args.project)
         setup = scan_setup(project)
         out = {"setup": setup, "usage": scan_logs(args.days), "storage": scan_storage(), "repo_log": repo_log(setup),
+               "repeated_tasks": repeated_tasks(),
                "memory": memory_files(project)}
     print(json.dumps(out, indent=1, ensure_ascii=False))
 

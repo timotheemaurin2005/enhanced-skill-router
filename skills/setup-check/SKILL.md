@@ -26,7 +26,7 @@ Then read the files under `memory.this_project` and `memory.instructions`. If `o
 
 ## 2. Work out needs
 
-List what the user does repeatedly. Every need must point to a memory line, an instruction, or a count from the scan. A need is a task or outcome ("triage a busy inbox"), never the name of an installed tool: a plugin being used does not make it a need. A one-off is not a need either. Rules the user has set ("never send email") limit what you may suggest.
+List what the user does repeatedly. Every need must point to a memory line, an instruction, or a count from the scan. `repeated_tasks` counts sessions per kind of task, recorded by the optional coach: a task with 3 or more and no skill is a good candidate for a personal skill. A need is a task or outcome ("triage a busy inbox"), never the name of an installed tool: a plugin being used does not make it a need. A one-off is not a need either. Rules the user has set ("never send email") limit what you may suggest.
 
 Mark each need:
 - **Covered**: something installed does it and is used.
@@ -71,6 +71,8 @@ Rules:
 - Token savings from switching off small plugins are small. Say so instead of overselling them.
 - Label "not reviewed" results clearly and suggest one only when nothing reviewed fits.
 - If memory is thin, say the advice is thin for that reason and ask what else they do often. Do not guess examples of work, tools or connectors they might need.
+
+If `repeated_tasks` is empty, say in one line that the coach may be off, and how to turn it on: `claude plugin install setup-check@setup-check --config coach=true`.
 
 ## 4. Apply only what the user picks
 

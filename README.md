@@ -24,6 +24,20 @@ Start a new session and type `/setup-check:setup-check`, or ask "is my Claude se
 - **Storage**: free disk space and what plugins take up, so large tools are flagged before you install them.
 - **Token use**: tokens per prompt, context per request, errors and repeat reads over the last 30 days.
 
+## The coach (off by default)
+
+The check above runs when you ask. The coach works while you do:
+
+- **Uses what you have**: Claude picks a fitting skill or tool without being asked.
+- **Shows a faster way**: when it would clearly help, a reply ends with one "Faster next time" line, such as a slash command, a hook, plan mode or a clearer request.
+- **Turns habits into skills**: when you do the same kind of task in 3 or more sessions and no skill covers it, Claude writes a personal skill for it and tells you. Claude Code may ask you to approve saving the file. Delete its folder in `~/.claude/skills` to undo it. Hooks are shown to you first, because they run on their own.
+
+```bash
+claude plugin install setup-check@setup-check --config coach=true
+```
+
+It adds about 700 tokens per session and 60 per prompt. It saves only a short label per task, such as "weekly report", with the date and session id, in `~/.claude/plugins/data`. Claude writes the labels, and is told to keep names out of them.
+
 ## The repo log
 
 [REPOS.md](REPOS.md) is refreshed every Monday by a GitHub Action: stars, license, size, last push, and whether a repo was archived, moved or deleted. The Action also lists popular new repos as candidates. Those are never suggested until someone checks them and adds them to [repos.json](skills/setup-check/repos.json). Being in the log is not a security review.

@@ -4,5 +4,13 @@
   "description": "Checks whether your Claude Code setup fits how you work. Compares your memory and real usage with your plugins, skills, connectors and hooks, then suggests what to add, switch off or fix.",
   "author": { "name": "timotheemaurin2005" },
   "license": "MIT",
-  "keywords": ["setup", "audit", "tokens", "plugins", "memory"]
+  "keywords": ["setup", "audit", "tokens", "plugins", "memory"],
+  "userConfig": {
+    "coach": {
+      "type": "boolean",
+      "title": "Turn on the coach",
+      "description": "While you work, Claude uses fitting skills without being asked, points out faster ways, and turns tasks you repeat in 3 or more sessions into personal skills. Stores short task labels on this computer, never your prompts.",
+      "default": false
+    }
+  }
 }

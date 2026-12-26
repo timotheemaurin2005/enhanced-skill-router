@@ -1,0 +1,38 @@
+{
+  "description": "Optional coach. Does nothing unless the coach option is on.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$CLAUDE_PLUGIN_OPTION_COACH\" != true ] || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-check/scripts/coach.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$CLAUDE_PLUGIN_OPTION_COACH\" != true ] || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-check/scripts/coach.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$CLAUDE_PLUGIN_OPTION_COACH\" != true ] || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-check/scripts/coach.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

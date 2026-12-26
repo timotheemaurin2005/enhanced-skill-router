@@ -1,6 +1,7 @@
 # User guide
 
 - [The words you will see](#the-words-you-will-see)
+- [Set up for the first time](#set-up-for-the-first-time)
 - [Run your first check](#run-your-first-check)
 - [Read the report](#read-the-report)
 - [Apply changes and undo them](#apply-changes-and-undo-them)
@@ -28,6 +29,18 @@
 | **Repo** | A project's folder on GitHub, where many plugins live | This one |
 
 Which one do you need? **Know-how** you repeat: a skill. **Something that must happen every time**: a hook. **Access to another app**: a connector. **Proof that it helps**: an eval.
+
+## Set up for the first time
+
+Install the plugin with the two commands in the [README](README.md#start-in-two-minutes), start a new session, and type `/setup-check:start`. Then:
+
+1. **It looks** at what you already have.
+2. **It asks 3 questions**: what you do most, which apps or files that involves and whether any of it is confidential, and what annoys you. Everyday words are fine.
+3. **It suggests up to 5 things.** The core set is remembering your answers, tools for Word, PDF, Excel and PowerPoint files if you use them, and the coach. The rest comes from the [repo log](REPOS.md) and the plugin catalogs, only where it serves something you said.
+4. **You choose.** Say yes to all, or give the numbers you want. Nothing is installed before that.
+5. **You start.** Open a new session, because add-ons load at the start, and paste the first message it gives you.
+
+Changed your mind? Say "undo" or "switch off NAME".
 
 ## Run your first check
 
@@ -168,6 +181,8 @@ claude plugin uninstall setup-check@setup-check
 
 | Problem | Try |
 |---|---|
+| "failed to load", or "Unrecognized keys" | Your Claude Code is too old. Run `claude update`, then `claude --version`: you need 2.1.220 or later. If it still shows an old version, you may have two copies. `which -a claude` lists them. |
+| Typing "check" does something else | Claude takes it as a question about your project. Type the full `/setup-check:setup-check`. |
 | `/setup-check:setup-check` is not found | Start a new session. Then run `claude plugin list` and check that it is enabled. |
 | "python3: command not found" | Install Python 3.9 or later. |
 | The report says "unknown" | Claude Code has not recorded that yet, or stores it differently in your version. It does not mean zero. |

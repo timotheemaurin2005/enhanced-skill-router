@@ -6,7 +6,7 @@ It compares your memory and real usage with the plugins, skills, connectors and 
 
 ## Start in two minutes
 
-You need [Claude Code](https://code.claude.com/docs/en/overview) (terminal or the desktop Code tab) and Python 3.9 or later.
+You need [Claude Code](https://code.claude.com/docs/en/overview) 2.1.220 or later (terminal or the desktop Code tab) and Python 3.9 or later. Run `claude --version` to check, and `claude update` to update.
 
 ```bash
 claude plugin marketplace add timotheemaurin2005/setup-check
@@ -16,7 +16,13 @@ claude plugin marketplace add timotheemaurin2005/setup-check
 claude plugin install setup-check@setup-check
 ```
 
-Start a new session and type:
+Start a new session. **New to Claude Code?** Type this. It looks at what you have, asks 3 short questions, and suggests a few add-ons. It installs only what you say yes to.
+
+```
+/setup-check:start
+```
+
+**Already using it?** Check your setup with:
 
 ```
 /setup-check:setup-check
@@ -28,6 +34,7 @@ You can also just ask "is my Claude setup right for me?". The [user guide](GUIDE
 
 | | What you get |
 |---|---|
+| **Guided setup** | 3 questions, then a small core set plus up to 3 add-ons that match your answers |
 | **Fit** | What you do repeatedly, and whether something you have covers it |
 | **Fix** | Hooks that fail |
 | **Switch off** | Plugins with no recorded use, and items loaded twice, with their token cost |
@@ -51,7 +58,7 @@ You can also just ask "is my Claude setup right for me?". The [user guide](GUIDE
 - **Suggestions vary between runs**, and thin memory gives thin advice.
 - **A listing is not a security review.** The report says which plugins are not reviewed.
 - **Counters can miss some uses.** They are Claude Code's own and undocumented.
-- **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested, and so is applying your picks end to end.
+- **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested. Installing one add-on and switching it off again was tested once from start to finish, in a throwaway setup.
 - **No proof yet that it beats asking Claude directly.** In a small test, Claude without the plugin did as well on 2 of 3 scenarios. The plugin passes its safety scenarios. Its plain-word report has been tested on made-up users, not yet on real beginners. See the [eval results](evals/RESULTS.md).
 
 ## Develop
@@ -72,7 +79,8 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 
 | Path | What it is |
 |---|---|
-| `skills/setup-check/SKILL.md` | The instructions Claude follows |
+| `skills/setup-check/SKILL.md` | The instructions for the check |
+| `skills/start/SKILL.md` | The instructions for the guided setup |
 | `skills/setup-check/details.md` | The longer report, read only when asked for |
 | `skills/setup-check/scripts/scan.py` | The local scan |
 | `skills/setup-check/scripts/coach.py`, `hooks/` | The optional coach |

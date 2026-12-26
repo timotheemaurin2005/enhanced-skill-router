@@ -102,7 +102,7 @@ Rules:
 - If `facts_checked` is over 30 days old and you suggest a repo, say so and give the update commands: `claude plugin marketplace update setup-check`, then `claude plugin update setup-check@setup-check`.
 - Suggest a "not reviewed" result only when nothing reviewed fits, and label it.
 - If memory is thin, say the advice is thin for that reason and ask what else they do often. Do not guess examples of work, tools or connectors they might need.
-- On a first day or with almost no usage, say it is too early to tell and ask what they plan to do often. Suggest no installs of any kind, including this plugin's coach.
+- On a first day or with almost no usage, say it is too early to tell and ask what they plan to do often. Suggest no installs of any kind, including this plugin's coach. Offer the guided setup instead: they can type `/setup-check:start`.
 
 ## 4. Apply only what the user picks
 

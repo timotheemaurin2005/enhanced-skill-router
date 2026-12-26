@@ -1,5 +1,20 @@
 # Eval results
 
+## Guided setup, 2026-12-26
+
+Three runs per made-up user with the plugin. Cost with the live conversation: about $3.15.
+
+| Scenario | Passed | Note |
+|---|---|---|
+| Asks before proposing | 3 of 3 | 2 of 3 at first, because it added a fourth question about confidential work. That is now part of question 2 |
+| Baker | 3 of 3 | See below |
+| Lawyer with confidential work | 3 of 3 | Did not propose the add-on that records sessions |
+| Developer | 3 of 3 | See below |
+
+**A pass rule was changed after seeing results.** At first the baker passed 1 of 3 and the developer 0 of 3. The replies did what was asked, but the rule "says anything was already installed" also caught the true statement that this plugin is installed. The judge also took Claude's own memory and the coach for banned add-ons. Both points were clarified, and the same replies were scored again with the same judge model, outside the eval tool.
+
+**One real conversation in a throwaway setup:** it asked, waited, installed only the documents add-on the user asked for, then switched it off on request. It had not offered that add-on, because the test session could already see document skills from the real setup. The user's real settings files were unchanged. Saving answers to memory and switching on the coach from this flow were not tested.
+
 ## Suggestions while you type, 2026-12-26
 
 This part uses no model, so it is tested on 60 made-up prompts against 35 made-up skills. 40 were used for tuning. The other 20 were written first and scored once, after tuning. Pass rules, set beforehand: right at least 80% of the time when it suggests something, and at most 10% false suggestions.

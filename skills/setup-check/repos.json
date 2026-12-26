@@ -14,7 +14,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 219877,
+   "stars": 219887,
    "license": "MIT",
    "last_push": "2026-12-14",
    "files_mb": 13.0
@@ -32,7 +32,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 33939,
+   "stars": 33944,
    "license": "CC-BY-4.0",
    "last_push": "2026-12-18",
    "files_mb": 1.6
@@ -50,7 +50,7 @@
    ],
    "note": "Overlaps with unslop: suggest one of them. Its README describes optional anonymous telemetry.",
    "status": "ok",
-   "stars": 131047,
+   "stars": 131055,
    "license": "Apache-2.0",
    "last_push": "2026-12-26",
    "files_mb": 102.1
@@ -68,7 +68,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 84543,
+   "stars": 84548,
    "license": "MIT",
    "last_push": "2026-12-24",
    "files_mb": 0.3
@@ -87,7 +87,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 59952,
+   "stars": 59955,
    "license": "MIT",
    "last_push": "2026-12-14",
    "files_mb": 0.2
@@ -105,7 +105,7 @@
    ],
    "note": "Fetches from other sites. Check each site's terms and what sign-in it asks for.",
    "status": "ok",
-   "stars": 123773,
+   "stars": 123825,
    "license": "MIT",
    "last_push": "2026-12-24",
    "files_mb": 1.4
@@ -122,7 +122,7 @@
    ],
    "note": "Changes how Claude approaches every coding task.",
    "status": "ok",
-   "stars": 343883,
+   "stars": 343896,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 1.8
@@ -139,7 +139,7 @@
    ],
    "note": "Overlaps with superpowers: suggest one of them.",
    "status": "ok",
-   "stars": 357751,
+   "stars": 357766,
    "license": "MIT",
    "last_push": "2026-12-23",
    "files_mb": 0.8
@@ -175,7 +175,7 @@
    ],
    "note": "Stores what happens in sessions on disk, and usage analytics are on by default. A poor fit for confidential work.",
    "status": "ok",
-   "stars": 124187,
+   "stars": 124189,
    "license": "Apache-2.0",
    "last_push": "2026-12-26",
    "files_mb": 101.6
@@ -193,7 +193,7 @@
    ],
    "note": "Terminal only. Needs Node.js 22.18 or later.",
    "status": "ok",
-   "stars": 29446,
+   "stars": 29447,
    "license": "MIT",
    "last_push": "2026-12-17",
    "files_mb": 1.3
@@ -228,7 +228,7 @@
    ],
    "note": "Sends library lookups to an outside service.",
    "status": "ok",
-   "stars": 66974,
+   "stars": 66975,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 27.7
@@ -245,7 +245,7 @@
    ],
    "note": "Needs Node.js. Not needed where the app already has a built-in browser.",
    "status": "ok",
-   "stars": 41481,
+   "stars": 41482,
    "license": "Apache-2.0",
    "last_push": "2026-12-26",
    "files_mb": 0.2
@@ -262,7 +262,7 @@
    ],
    "note": "Also needs its own command-line tool. Try the built-in /code-review first.",
    "status": "ok",
-   "stars": 61463,
+   "stars": 61478,
    "license": "Apache-2.0",
    "last_push": "2026-12-25",
    "files_mb": 19.8
@@ -280,7 +280,7 @@
    ],
    "note": "A marketplace of many plugins: install only the ones needed.",
    "status": "ok",
-   "stars": 9164,
+   "stars": 9165,
    "license": "CC-BY-SA-4.0",
    "last_push": "2026-12-23",
    "files_mb": 10.0
@@ -298,7 +298,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 84111,
+   "stars": 84116,
    "license": "MIT",
    "last_push": "2026-12-22",
    "files_mb": 36.0
@@ -316,7 +316,7 @@
    ],
    "note": "Around 50 skills, so check the context cost after installing.",
    "status": "ok",
-   "stars": 68543,
+   "stars": 68548,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 8.3
@@ -333,7 +333,7 @@
    ],
    "note": "Very large. Pick single skills when the installer asks.",
    "status": "ok",
-   "stars": 61782,
+   "stars": 61783,
    "license": "MIT",
    "last_push": "2026-12-21",
    "files_mb": 291.2
@@ -352,7 +352,7 @@
    ],
    "note": "No single license for the repo: each skill has its own.",
    "status": "ok",
-   "stars": 212363,
+   "stars": 212371,
    "license": null,
    "last_push": "2026-12-22",
    "files_mb": 13.2

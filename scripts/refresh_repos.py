@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the GitHub facts in repos.json and rebuild REPOS.md. Run weekly by .github/workflows/refresh-repos.yml.
+"""Refresh the GitHub facts in repos.json and rebuild REPOS.md. Run twice a week by .github/workflows/refresh-repos.yml.
 
 Set GITHUB_TOKEN to avoid GitHub's low limit for anonymous calls. Any error except "not found" stops
 the run before anything is written. New repos are only listed as candidates: a person decides what enters the log.

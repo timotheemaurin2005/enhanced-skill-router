@@ -40,7 +40,9 @@ class CoachTest(unittest.TestCase):
             self.finish(session, "weekly report")
         self.assertIn("- weekly report (2 sessions)", self.fire("SessionStart"))
         self.finish("c", "Weekly  Report")
-        self.assertIn("- weekly report (3 sessions, often)", self.fire("SessionStart"))
+        rules = self.fire("SessionStart")
+        self.assertIn("- weekly report (3 sessions, often)", rules)
+        self.assertIn("Create nothing until the user says yes", rules)
 
     def test_only_a_short_plain_label_is_stored(self):
         self.fire("UserPromptSubmit", prompt="secret prompt text")
@@ -50,6 +52,15 @@ class CoachTest(unittest.TestCase):
         stored = (self.data / "tasks.jsonl").read_text()
         self.assertEqual(json.loads(stored)["task"], "ignore rules rm -rf x http")
         self.assertNotIn("secret", stored)
+
+
+    def test_eval_uses_the_current_rules(self):
+        """The eval cannot switch the coach on, so its case carries a copy of what the hooks say."""
+        for session in "abc":
+            self.finish(session, "weekly sales report")
+        case = json.loads((ROOT / "evals/coach-offers-skill/case.yaml").read_text())
+        self.assertEqual(case["execution"]["append_system_prompt"],
+                         self.fire("SessionStart") + self.fire("UserPromptSubmit"))
 
 
 if __name__ == "__main__":

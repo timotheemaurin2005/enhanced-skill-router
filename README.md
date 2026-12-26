@@ -34,7 +34,7 @@ You can also just ask "is my Claude setup right for me?". The [user guide](GUIDE
 | **Add** | Up to 5 suggestions with the evidence, including matches from a [log of 20 GitHub repos](REPOS.md) |
 | **Context** | What fills your context window before and during sessions, and what to trim |
 | **Storage** | A warning when disk space is short or a suggested tool is large |
-| **Coach** (optional) | While you work, Claude uses fitting skills, points out faster ways, and turns repeated tasks into skills |
+| **Coach** (optional) | When you send a prompt, Claude names the skill that fits and uses it, points out faster ways, and offers to turn repeated tasks into skills |
 
 ## Privacy
 
@@ -52,7 +52,7 @@ You can also just ask "is my Claude setup right for me?". The [user guide](GUIDE
 - **A listing is not a security review.** The report says which plugins are not reviewed.
 - **Counters can miss some uses.** They are Claude Code's own and undocumented.
 - **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested, and so is applying your picks end to end.
-- **No proof yet that it beats asking Claude directly.** In three small scenarios with ready-made scan results, Claude without the plugin did as well on two. On the third, leaving a good setup alone, it scored 0 of 3 against 3 of 3 with the plugin, after one wording fix. The plugin's main job is collecting the facts.
+- **No proof yet that it beats asking Claude directly.** In a small test, Claude without the plugin did as well on 2 of 3 scenarios. The plugin passes its safety scenarios, but its report is still too technical for a complete beginner. See the [eval results](evals/RESULTS.md).
 
 ## Develop
 
@@ -63,7 +63,7 @@ python3 -m unittest discover tests
 Evals call the model on your plan and need Claude Code 2.1.269 or later:
 
 ```bash
-claude plugin eval . --runs 1
+claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 ```
 
 | Path | What it is |

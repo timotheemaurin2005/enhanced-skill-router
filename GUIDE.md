@@ -1,5 +1,6 @@
 # User guide
 
+- [The words you will see](#the-words-you-will-see)
 - [Run your first check](#run-your-first-check)
 - [Read the report](#read-the-report)
 - [Apply changes and undo them](#apply-changes-and-undo-them)
@@ -8,6 +9,25 @@
 - [Use the repo log](#use-the-repo-log)
 - [Update, switch off or remove](#update-switch-off-or-remove)
 - [If something goes wrong](#if-something-goes-wrong)
+
+## The words you will see
+
+| Word | What it means | Example |
+|---|---|---|
+| **Prompt** | What you type to Claude | "Summarize this file" |
+| **Memory** | Notes Claude keeps about you and your work | "Writes a sales report every Monday" |
+| **Context** | Everything Claude can see at once. It has a size limit | Your chat, open files, tool results |
+| **Token** | The unit that size and usage are counted in, about ¾ of a word | 1,000 tokens is about 750 words |
+| **Skill** | Written instructions Claude loads when a task needs them | How to build a slide deck |
+| **Slash command** | Something you type to start an action | `/clear` starts fresh |
+| **Connector** | A link to another app, sometimes called an MCP server | Gmail, Figma |
+| **Hook** | A command that runs by itself at a fixed moment | Check the code after every edit |
+| **Plugin** | A package that can hold skills, hooks and connectors | Setup Check |
+| **Agent** or subagent | A helper Claude sends off to do one part and report back | "Search these 50 files" |
+| **Eval** | A repeatable test of how well Claude does a task | Same question, with and without a plugin |
+| **Repo** | A project's folder on GitHub, where many plugins live | This one |
+
+Which one do you need? **Know-how** you repeat: a skill. **Something that must happen every time**: a hook. **Access to another app**: a connector. **Proof that it helps**: an eval.
 
 ## Run your first check
 
@@ -87,14 +107,17 @@ claude plugin install setup-check@setup-check --config coach=true
 
 Start a new session. From then on:
 
-- Claude picks a fitting skill or tool without being asked.
-- When it would clearly help, a reply ends with one line such as "**Faster next time:** type `/code-review` before you commit."
-- When you have done the same kind of task in 3 or more sessions and no skill covers it, Claude writes a skill for it and tells you. Claude Code may ask you to approve saving it. Read it once before you rely on it.
+- When you send a prompt, Claude checks it against your skills and tools before starting. If one fits, it uses it and the reply opens with a line such as "**Using:** `pdf`, which reads and edits PDF files."
+- If only you can do the faster thing, the reply opens with "**Tip:**" and the exact command. Claude carries on without waiting.
+- If a faster way only becomes clear later, the reply ends with one line such as "**Faster next time:** type `/code-review` before you commit."
+- When you have done the same kind of task in 3 or more sessions and no skill covers it, Claude offers to save it as a skill, and creates it only if you say yes. Claude Code may also ask you to approve saving the file. Read it once before you rely on it.
 - If something should happen every time, such as a check after each edit, Claude shows you a hook and waits for your yes.
 
 You may see a label such as `<!-- task: weekly report -->` at the end of a reply in the terminal. That is how tasks are counted.
 
-The coach adds about 500 tokens per session and 50 per prompt. To turn it off, run the same command with `coach=false`. The labels are in `~/.claude/plugins/data`, in the folder starting with `setup-check`. Delete the file there to start the count again.
+The tip appears once you press send, not while you type: Claude Code does not let add-ons read an unfinished prompt. To look for yourself while typing, enter `/` and the first letters of a skill or command.
+
+The coach adds about 700 tokens per session and 60 per prompt. To turn it off, run the same command with `coach=false`. The labels are in `~/.claude/plugins/data`, in the folder starting with `setup-check`. Delete the file there to start the count again.
 
 ## Use the repo log
 

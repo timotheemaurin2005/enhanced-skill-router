@@ -1,7 +1,6 @@
 {
   "name": "setup-check",
   "displayName": "Setup Check",
-  "version": "0.1.0",
   "description": "Checks whether your Claude Code setup fits how you work. Compares your memory and real usage with your plugins, skills, connectors and hooks, then suggests what to add, switch off or fix.",
   "author": { "name": "timotheemaurin2005" },
   "license": "MIT",

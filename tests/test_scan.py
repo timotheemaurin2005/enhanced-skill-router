@@ -140,6 +140,18 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(results[0]["repo"], "https://github.com/a/b")
         self.assertEqual(results[1]["review"], "not reviewed")
 
+    def test_repo_log_marks_what_is_installed(self):
+        self.write("skills/unslop/SKILL.md", "---\ndescription: x\n---\n")
+        self.write("plugins/installed_plugins.json", {"plugins": {"ponytail@ponytail": []}})
+        self.write("plugins/cache/ponytail/ponytail/big", "x" * 2_000_000)
+        out = self.run_scan()
+        have = {r["repo"]: r["installed_as"] for r in out["repo_log"]["repos"]}
+        self.assertEqual(have["heydamir/unslop"], ["unslop (user skill)"])
+        self.assertEqual(have["DietrichGebert/ponytail"], ["ponytail@ponytail"])
+        self.assertEqual(have["obra/superpowers"], [])
+        self.assertEqual(out["storage"]["largest_plugin_folders_mb"], {"plugins/cache/ponytail/ponytail": 2.0})
+        self.assertGreater(out["storage"]["disk_free_gb"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

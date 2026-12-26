@@ -1,0 +1,361 @@
+{
+ "checked": "2026-12-26",
+ "repos": [
+  {
+   "repo": "DietrichGebert/ponytail",
+   "what": "Makes Claude write the smallest change that fully solves a coding task",
+   "fits": "Writes code often and gets over-built results",
+   "install": [
+    "claude plugin marketplace add DietrichGebert/ponytail",
+    "claude plugin install ponytail@ponytail"
+   ],
+   "names": [
+    "ponytail"
+   ],
+   "note": null,
+   "status": "ok",
+   "stars": 219874,
+   "license": "MIT",
+   "last_push": "2026-12-14",
+   "files_mb": 13.0
+  },
+  {
+   "repo": "heydamir/unslop",
+   "what": "Redesigns AI-looking interfaces: spacing, color, icons, copy, layout",
+   "fits": "Builds web pages, apps or dashboards",
+   "install": [
+    "claude plugin marketplace add heydamir/unslop",
+    "claude plugin install unslop@heydamir"
+   ],
+   "names": [
+    "unslop"
+   ],
+   "note": null,
+   "status": "ok",
+   "stars": 33935,
+   "license": "CC-BY-4.0",
+   "last_push": "2026-12-18",
+   "files_mb": 1.6
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "what": "Design vocabulary with critique and audit commands for interfaces",
+   "fits": "Builds interfaces and wants a design review",
+   "install": [
+    "claude plugin marketplace add pbakaus/impeccable",
+    "claude plugin install impeccable@impeccable"
+   ],
+   "names": [
+    "impeccable"
+   ],
+   "note": "Overlaps with unslop: suggest one of them. Its README describes optional anonymous telemetry.",
+   "status": "ok",
+   "stars": 131041,
+   "license": "Apache-2.0",
+   "last_push": "2026-12-26",
+   "files_mb": 102.1
+  },
+  {
+   "repo": "blader/humanizer",
+   "what": "Rewrites AI-sounding English so it reads naturally",
+   "fits": "Writes posts, emails or reports in English",
+   "install": [
+    "claude plugin marketplace add blader/humanizer",
+    "claude plugin install humanizer@humanizer"
+   ],
+   "names": [
+    "humanizer"
+   ],
+   "note": null,
+   "status": "ok",
+   "stars": 84541,
+   "license": "MIT",
+   "last_push": "2026-12-24",
+   "files_mb": 0.3
+  },
+  {
+   "repo": "obsidianmd/obsidian-skills",
+   "what": "Reads and writes Obsidian notes, bases and canvases correctly",
+   "fits": "Keeps notes in Obsidian",
+   "install": [
+    "claude plugin marketplace add obsidianmd/obsidian-skills",
+    "claude plugin install obsidian@obsidian-skills"
+   ],
+   "names": [
+    "obsidian",
+    "obsidian-markdown"
+   ],
+   "note": null,
+   "status": "ok",
+   "stars": 59952,
+   "license": "MIT",
+   "last_push": "2026-12-14",
+   "files_mb": 0.2
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "what": "Reads and searches social sites, forums and video transcripts",
+   "fits": "Researches what people say on Reddit, X, YouTube or Chinese platforms",
+   "install": [
+    "claude plugin marketplace add Panniantong/Agent-Reach",
+    "claude plugin install agent-reach@agent-reach"
+   ],
+   "names": [
+    "agent-reach"
+   ],
+   "note": "Fetches from other sites. Check each site's terms and what sign-in it asks for.",
+   "status": "ok",
+   "stars": 123764,
+   "license": "MIT",
+   "last_push": "2026-12-24",
+   "files_mb": 1.4
+  },
+  {
+   "repo": "obra/superpowers",
+   "what": "A full build method: spec, plan, tests first, review",
+   "fits": "Builds larger software features with Claude",
+   "install": [
+    "claude plugin install superpowers@claude-plugins-official"
+   ],
+   "names": [
+    "superpowers"
+   ],
+   "note": "Changes how Claude approaches every coding task.",
+   "status": "ok",
+   "stars": 343878,
+   "license": "MIT",
+   "last_push": "2026-12-25",
+   "files_mb": 1.8
+  },
+  {
+   "repo": "mattpocock/skills",
+   "what": "Small, separate engineering skills for everyday development",
+   "fits": "Is a developer who wants to pick single skills instead of a whole method",
+   "install": [
+    "claude plugin install mattpocock-skills@claude-plugins-official"
+   ],
+   "names": [
+    "mattpocock-skills"
+   ],
+   "note": "Overlaps with superpowers: suggest one of them.",
+   "status": "ok",
+   "stars": 357741,
+   "license": "MIT",
+   "last_push": "2026-12-23",
+   "files_mb": 0.8
+  },
+  {
+   "repo": "OthmanAdi/planning-with-files",
+   "what": "Keeps goal, corrections and test results in files so work survives a context reset",
+   "fits": "Runs long tasks that lose track after a reset",
+   "install": [
+    "claude plugin marketplace add OthmanAdi/planning-with-files",
+    "claude plugin install planning-with-files@planning-with-files"
+   ],
+   "names": [
+    "planning-with-files"
+   ],
+   "note": null,
+   "status": "ok",
+   "stars": 28804,
+   "license": "MIT",
+   "last_push": "2026-12-23",
+   "files_mb": 39.3
+  },
+  {
+   "repo": "thedotmack/claude-mem",
+   "what": "Records sessions and recalls them in later ones",
+   "fits": "Repeats the same background in every session, beyond what built-in memory covers",
+   "install": [
+    "claude plugin marketplace add thedotmack/claude-mem",
+    "claude plugin install claude-mem@thedotmack"
+   ],
+   "names": [
+    "claude-mem"
+   ],
+   "note": "Stores what happens in sessions on disk, and usage analytics are on by default. A poor fit for confidential work.",
+   "status": "ok",
+   "stars": 124184,
+   "license": "Apache-2.0",
+   "last_push": "2026-12-26",
+   "files_mb": 101.6
+  },
+  {
+   "repo": "jarrodwatts/claude-hud",
+   "what": "Shows context use, rate limits and running agents under the prompt",
+   "fits": "Uses the terminal and runs long sessions or hits limits",
+   "install": [
+    "claude plugin marketplace add jarrodwatts/claude-hud",
+    "claude plugin install claude-hud@claude-hud"
+   ],
+   "names": [
+    "claude-hud"
+   ],
+   "note": "Terminal only. Needs Node.js 22.18 or later.",
+   "status": "ok",
+   "stars": 29446,
+   "license": "MIT",
+   "last_push": "2026-12-17",
+   "files_mb": 1.3
+  },
+  {
+   "repo": "alexgreensh/token-optimizer",
+   "what": "Cuts wasted tokens with background hooks and a dashboard",
+   "fits": "Hits usage limits often",
+   "install": [
+    "claude plugin marketplace add alexgreensh/token-optimizer",
+    "claude plugin install token-optimizer@alexgreensh-token-optimizer"
+   ],
+   "names": [
+    "token-optimizer"
+   ],
+   "note": "Its license does not allow commercial use. Its hooks step in on file reads.",
+   "status": "ok",
+   "stars": 3407,
+   "license": null,
+   "last_push": "2026-12-26",
+   "files_mb": 89.6
+  },
+  {
+   "repo": "upstash/context7",
+   "what": "Fetches current documentation for code libraries",
+   "fits": "Codes with libraries that change often",
+   "install": [
+    "claude plugin install context7@claude-plugins-official"
+   ],
+   "names": [
+    "context7"
+   ],
+   "note": "Sends library lookups to an outside service.",
+   "status": "ok",
+   "stars": 66974,
+   "license": "MIT",
+   "last_push": "2026-12-25",
+   "files_mb": 27.7
+  },
+  {
+   "repo": "microsoft/playwright-mcp",
+   "what": "Lets Claude open and test web pages in a real browser",
+   "fits": "Builds or tests websites",
+   "install": [
+    "claude plugin install playwright@claude-plugins-official"
+   ],
+   "names": [
+    "playwright"
+   ],
+   "note": "Needs Node.js. Not needed where the app already has a built-in browser.",
+   "status": "ok",
+   "stars": 41481,
+   "license": "Apache-2.0",
+   "last_push": "2026-12-26",
+   "files_mb": 0.2
+  },
+  {
+   "repo": "alibaba/open-code-review",
+   "what": "Reviews code changes line by line",
+   "fits": "Reviews many pull requests and finds the built-in review too light",
+   "install": [
+    "npx skills add alibaba/open-code-review"
+   ],
+   "names": [
+    "open-code-review"
+   ],
+   "note": "Also needs its own command-line tool. Try the built-in /code-review first.",
+   "status": "ok",
+   "stars": 61455,
+   "license": "Apache-2.0",
+   "last_push": "2026-12-25",
+   "files_mb": 19.8
+  },
+  {
+   "repo": "trailofbits/skills",
+   "what": "Security analysis and audit skills from a security firm",
+   "fits": "Audits code for security",
+   "install": [
+    "claude plugin marketplace add trailofbits/skills"
+   ],
+   "names": [
+    "audit-context-building",
+    "building-secure-contracts"
+   ],
+   "note": "A marketplace of many plugins: install only the ones needed.",
+   "status": "ok",
+   "stars": 9164,
+   "license": "CC-BY-SA-4.0",
+   "last_push": "2026-12-23",
+   "files_mb": 10.0
+  },
+  {
+   "repo": "cathrynlavery/diagram-design",
+   "what": "Draws diagrams as one HTML file in the user's brand",
+   "fits": "Makes architecture, process or strategy diagrams",
+   "install": [
+    "claude plugin marketplace add cathrynlavery/diagram-design",
+    "claude plugin install diagram-design@diagram-design"
+   ],
+   "names": [
+    "diagram-design"
+   ],
+   "note": null,
+   "status": "ok",
+   "stars": 84109,
+   "license": "MIT",
+   "last_push": "2026-12-22",
+   "files_mb": 36.0
+  },
+  {
+   "repo": "coreyhaines31/marketingskills",
+   "what": "Skills for copywriting, SEO, conversion and growth",
+   "fits": "Does marketing",
+   "install": [
+    "claude plugin marketplace add coreyhaines31/marketingskills",
+    "claude plugin install marketing-skills@marketingskills"
+   ],
+   "names": [
+    "marketing-skills"
+   ],
+   "note": "Around 50 skills, so check the context cost after installing.",
+   "status": "ok",
+   "stars": 68539,
+   "license": "MIT",
+   "last_push": "2026-12-25",
+   "files_mb": 8.3
+  },
+  {
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "what": "Skills for scientific databases, analysis and lab methods",
+   "fits": "Does scientific or biomedical research",
+   "install": [
+    "npx skills add K-Dense-AI/scientific-agent-skills"
+   ],
+   "names": [
+    "database-lookup"
+   ],
+   "note": "Very large. Pick single skills when the installer asks.",
+   "status": "ok",
+   "stars": 61781,
+   "license": "MIT",
+   "last_push": "2026-12-21",
+   "files_mb": 291.2
+  },
+  {
+   "repo": "anthropics/skills",
+   "what": "Anthropic's own skills, including Word, Excel, PowerPoint and PDF files",
+   "fits": "Creates or edits office documents",
+   "install": [
+    "claude plugin marketplace add anthropics/skills",
+    "claude plugin install document-skills@anthropic-agent-skills"
+   ],
+   "names": [
+    "document-skills",
+    "docx"
+   ],
+   "note": "No single license for the repo: each skill has its own.",
+   "status": "ok",
+   "stars": 212360,
+   "license": null,
+   "last_push": "2026-12-22",
+   "files_mb": 13.2
+  }
+ ]
+}

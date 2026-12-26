@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Facts about a Claude Code setup, as JSON. Reads local files only; makes no network calls.
 
-  scan.py [--project DIR] [--days N]   setup, usage counts, token efficiency, memory file paths
+  scan.py [--project DIR] [--days N]   setup, usage counts, token efficiency, storage, repo log, memory file paths
   scan.py search WORD [WORD ...]       find plugins in the catalogs Claude Code already cached
 
 Never prints prompt text, tool inputs, hook commands, connector settings or paths of files the user worked on.
@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -255,6 +256,45 @@ def memory_files(project):
             "other_projects_with_memory": len(others)}
 
 
+def folder_mb(root):
+    total = 0
+    for folder, _, files in os.walk(root):
+        for name in files:
+            try:
+                total += os.lstat(os.path.join(folder, name)).st_size
+            except OSError:
+                pass  # Files come and go while Claude Code runs.
+    return round(total / 1e6, 1)
+
+
+def scan_storage():
+    plugins = [d for pattern in ("marketplaces/*", "cache/*/*") for d in CONFIG.glob("plugins/" + pattern) if d.is_dir()]
+    sizes = {str(d.relative_to(CONFIG)): folder_mb(d) for d in plugins}
+    return {"disk_free_gb": round(shutil.disk_usage(CONFIG if CONFIG.exists() else Path.home()).free / 1e9, 1),
+            "plugins_mb": folder_mb(CONFIG / "plugins"), "session_logs_mb": folder_mb(CONFIG / "projects"),
+            "largest_plugin_folders_mb": dict(sorted(sizes.items(), key=lambda x: -x[1])[:5])}
+
+
+def repo_log(setup):
+    """The curated repos shipped with this plugin, each marked with the installed items that already cover it."""
+    log = load(Path(__file__).parents[1] / "repos.json")
+    if log is None:
+        return None
+    have = {}
+    for p in [*(setup["plugins"] or []), *setup["plugins_from_claude_ai"]]:
+        for item in (p["name"].split("@")[0], *p["provides"]):
+            have.setdefault(item, set()).add(p["name"])
+    for name in setup["other_plugins_seen"]:
+        have.setdefault(name.split("@")[0], set()).add(name)
+    for s in setup["skills"]:
+        have.setdefault(s["name"], set()).add(f"{s['name']} ({s['scope']} skill)")
+    for name in setup["configured_connectors"]:
+        have.setdefault(name, set()).add(f"{name} (connector)")
+    return {"facts_checked": log["checked"], "repos": [
+        {**{k: v for k, v in r.items() if k != "names"},
+         "installed_as": sorted(set().union(*(have.get(n, set()) for n in r["names"])))} for r in log["repos"]]}
+
+
 def repo_link(source):
     if not isinstance(source, dict):
         return None
@@ -313,7 +353,9 @@ def main():
         out = search(args.words, args.limit)
     else:
         project = Path(args.project)
-        out = {"setup": scan_setup(project), "usage": scan_logs(args.days), "memory": memory_files(project)}
+        setup = scan_setup(project)
+        out = {"setup": setup, "usage": scan_logs(args.days), "storage": scan_storage(), "repo_log": repo_log(setup),
+               "memory": memory_files(project)}
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
 

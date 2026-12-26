@@ -20,7 +20,25 @@ Start a new session and type `/setup-check:setup-check`, or ask "is my Claude se
 - **Fix**: hooks that fail.
 - **Switch off**: plugins with no recorded use, and items loaded twice, with an estimated token cost.
 - **Add**: up to 5 suggestions, each with the evidence, review status and repo link.
+- **GitHub repos**: matches from a [log of 20 useful repos](REPOS.md), such as ponytail and unslop, only where one fits your work and you don't have it yet.
+- **Storage**: free disk space and what plugins take up, so large tools are flagged before you install them.
 - **Token use**: tokens per prompt, context per request, errors and repeat reads over the last 30 days.
+
+## The repo log
+
+[REPOS.md](REPOS.md) is refreshed every Monday by a GitHub Action: stars, license, size, last push, and whether a repo was archived, moved or deleted. The Action also lists popular new repos as candidates. Those are never suggested until someone checks them and adds them to [repos.json](skills/setup-check/repos.json). Being in the log is not a security review.
+
+Updates reach you when you run these two commands:
+
+```bash
+claude plugin marketplace update setup-check
+```
+
+```bash
+claude plugin update setup-check@setup-check
+```
+
+To get them automatically, run `/plugin`, open Marketplaces, select setup-check and turn on auto-update.
 
 ## Privacy
 

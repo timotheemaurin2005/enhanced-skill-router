@@ -100,7 +100,7 @@ The coach adds about 500 tokens per session and 50 per prompt. To turn it off, r
 
 [REPOS.md](REPOS.md) lists 20 GitHub repos, with what each does, who it fits, and any catch. The check suggests one only if it fits a need you have and you don't already have something for it.
 
-A GitHub Action refreshes stars, license, size and last push every Monday, and flags repos that were archived, moved, deleted or left inactive. It also lists popular repos nobody has checked yet. Those are never suggested.
+A GitHub Action refreshes stars, license, size and last push every Monday and Thursday, and flags repos that were archived, moved, deleted or left inactive. It also lists popular repos nobody has checked yet. Those are never suggested.
 
 Being in the log means its README was read, not that its code was checked for security. Plugins can run code on your computer, so look at a repo before you install it.
 

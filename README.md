@@ -72,7 +72,7 @@ claude plugin eval . --runs 1
 | `skills/setup-check/scripts/scan.py` | The local scan |
 | `skills/setup-check/scripts/coach.py`, `hooks/` | The optional coach |
 | `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
-| `scripts/refresh_repos.py` | The Monday refresh, run by GitHub Actions |
+| `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
 
 To suggest a repo for the log, open an issue saying what it does and who it helps.
 

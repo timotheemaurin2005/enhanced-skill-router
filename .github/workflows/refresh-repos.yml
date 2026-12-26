@@ -1,7 +1,7 @@
 name: Refresh repo log
 on:
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "17 6 * * 1,4"
   workflow_dispatch:
 permissions:
   contents: write

@@ -14,7 +14,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 219874,
+   "stars": 219877,
    "license": "MIT",
    "last_push": "2026-12-14",
    "files_mb": 13.0
@@ -32,7 +32,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 33935,
+   "stars": 33939,
    "license": "CC-BY-4.0",
    "last_push": "2026-12-18",
    "files_mb": 1.6
@@ -50,7 +50,7 @@
    ],
    "note": "Overlaps with unslop: suggest one of them. Its README describes optional anonymous telemetry.",
    "status": "ok",
-   "stars": 131041,
+   "stars": 131047,
    "license": "Apache-2.0",
    "last_push": "2026-12-26",
    "files_mb": 102.1
@@ -68,7 +68,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 84541,
+   "stars": 84543,
    "license": "MIT",
    "last_push": "2026-12-24",
    "files_mb": 0.3
@@ -105,7 +105,7 @@
    ],
    "note": "Fetches from other sites. Check each site's terms and what sign-in it asks for.",
    "status": "ok",
-   "stars": 123764,
+   "stars": 123773,
    "license": "MIT",
    "last_push": "2026-12-24",
    "files_mb": 1.4
@@ -122,7 +122,7 @@
    ],
    "note": "Changes how Claude approaches every coding task.",
    "status": "ok",
-   "stars": 343878,
+   "stars": 343883,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 1.8
@@ -139,7 +139,7 @@
    ],
    "note": "Overlaps with superpowers: suggest one of them.",
    "status": "ok",
-   "stars": 357741,
+   "stars": 357751,
    "license": "MIT",
    "last_push": "2026-12-23",
    "files_mb": 0.8
@@ -175,7 +175,7 @@
    ],
    "note": "Stores what happens in sessions on disk, and usage analytics are on by default. A poor fit for confidential work.",
    "status": "ok",
-   "stars": 124184,
+   "stars": 124187,
    "license": "Apache-2.0",
    "last_push": "2026-12-26",
    "files_mb": 101.6
@@ -262,7 +262,7 @@
    ],
    "note": "Also needs its own command-line tool. Try the built-in /code-review first.",
    "status": "ok",
-   "stars": 61455,
+   "stars": 61463,
    "license": "Apache-2.0",
    "last_push": "2026-12-25",
    "files_mb": 19.8
@@ -298,7 +298,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 84109,
+   "stars": 84111,
    "license": "MIT",
    "last_push": "2026-12-22",
    "files_mb": 36.0
@@ -316,7 +316,7 @@
    ],
    "note": "Around 50 skills, so check the context cost after installing.",
    "status": "ok",
-   "stars": 68539,
+   "stars": 68543,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 8.3
@@ -333,7 +333,7 @@
    ],
    "note": "Very large. Pick single skills when the installer asks.",
    "status": "ok",
-   "stars": 61781,
+   "stars": 61782,
    "license": "MIT",
    "last_push": "2026-12-21",
    "files_mb": 291.2
@@ -352,7 +352,7 @@
    ],
    "note": "No single license for the repo: each skill has its own.",
    "status": "ok",
-   "stars": 212360,
+   "stars": 212363,
    "license": null,
    "last_push": "2026-12-22",
    "files_mb": 13.2

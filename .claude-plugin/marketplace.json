@@ -1,0 +1,13 @@
+{
+  "name": "setup-check",
+  "description": "Checks whether your Claude Code setup fits how you work.",
+  "owner": { "name": "timotheemaurin2005" },
+  "plugins": [
+    {
+      "name": "setup-check",
+      "source": "./",
+      "description": "Compares your memory and real usage with your installed setup, then suggests what to add, switch off or fix.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-28",
  "repos": [
   {
    "repo": "DietrichGebert/ponytail",
@@ -14,7 +14,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 219887,
+   "stars": 220993,
    "license": "MIT",
    "last_push": "2026-12-14",
    "files_mb": 13.0
@@ -32,9 +32,9 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 33944,
+   "stars": 34760,
    "license": "CC-BY-4.0",
-   "last_push": "2026-12-18",
+   "last_push": "2026-12-26",
    "files_mb": 1.6
   },
   {
@@ -50,10 +50,10 @@
    ],
    "note": "Overlaps with unslop: suggest one of them. Its README describes optional anonymous telemetry.",
    "status": "ok",
-   "stars": 131055,
+   "stars": 132077,
    "license": "Apache-2.0",
-   "last_push": "2026-12-26",
-   "files_mb": 102.1
+   "last_push": "2026-12-28",
+   "files_mb": 102.4
   },
   {
    "repo": "blader/humanizer",
@@ -68,9 +68,9 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 84548,
+   "stars": 85309,
    "license": "MIT",
-   "last_push": "2026-12-24",
+   "last_push": "2026-12-28",
    "files_mb": 0.3
   },
   {
@@ -87,7 +87,7 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 59955,
+   "stars": 60133,
    "license": "MIT",
    "last_push": "2026-12-14",
    "files_mb": 0.2
@@ -105,9 +105,9 @@
    ],
    "note": "Fetches from other sites. Check each site's terms and what sign-in it asks for.",
    "status": "ok",
-   "stars": 123825,
+   "stars": 128245,
    "license": "MIT",
-   "last_push": "2026-12-24",
+   "last_push": "2026-12-28",
    "files_mb": 1.4
   },
   {
@@ -122,7 +122,7 @@
    ],
    "note": "Changes how Claude approaches every coding task.",
    "status": "ok",
-   "stars": 343896,
+   "stars": 344907,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 1.8
@@ -139,9 +139,9 @@
    ],
    "note": "Overlaps with superpowers: suggest one of them.",
    "status": "ok",
-   "stars": 357766,
+   "stars": 359197,
    "license": "MIT",
-   "last_push": "2026-12-23",
+   "last_push": "2026-12-28",
    "files_mb": 0.8
   },
   {
@@ -157,10 +157,10 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 28804,
+   "stars": 28851,
    "license": "MIT",
-   "last_push": "2026-12-23",
-   "files_mb": 39.3
+   "last_push": "2026-12-27",
+   "files_mb": 40.1
   },
   {
    "repo": "thedotmack/claude-mem",
@@ -175,10 +175,10 @@
    ],
    "note": "Stores what happens in sessions on disk, and usage analytics are on by default. A poor fit for confidential work.",
    "status": "ok",
-   "stars": 124189,
+   "stars": 124414,
    "license": "Apache-2.0",
-   "last_push": "2026-12-26",
-   "files_mb": 101.6
+   "last_push": "2026-12-28",
+   "files_mb": 113.0
   },
   {
    "repo": "jarrodwatts/claude-hud",
@@ -193,7 +193,7 @@
    ],
    "note": "Terminal only. Needs Node.js 22.18 or later.",
    "status": "ok",
-   "stars": 29447,
+   "stars": 29456,
    "license": "MIT",
    "last_push": "2026-12-17",
    "files_mb": 1.3
@@ -211,9 +211,9 @@
    ],
    "note": "Its license does not allow commercial use. Its hooks step in on file reads.",
    "status": "ok",
-   "stars": 3407,
+   "stars": 3419,
    "license": null,
-   "last_push": "2026-12-26",
+   "last_push": "2026-12-28",
    "files_mb": 89.6
   },
   {
@@ -228,9 +228,9 @@
    ],
    "note": "Sends library lookups to an outside service.",
    "status": "ok",
-   "stars": 66975,
+   "stars": 67070,
    "license": "MIT",
-   "last_push": "2026-12-25",
+   "last_push": "2026-12-28",
    "files_mb": 27.7
   },
   {
@@ -245,9 +245,9 @@
    ],
    "note": "Needs Node.js. Not needed where the app already has a built-in browser.",
    "status": "ok",
-   "stars": 41482,
+   "stars": 41597,
    "license": "Apache-2.0",
-   "last_push": "2026-12-26",
+   "last_push": "2026-12-28",
    "files_mb": 0.2
   },
   {
@@ -262,10 +262,10 @@
    ],
    "note": "Also needs its own command-line tool. Try the built-in /code-review first.",
    "status": "ok",
-   "stars": 61478,
+   "stars": 62211,
    "license": "Apache-2.0",
-   "last_push": "2026-12-25",
-   "files_mb": 19.8
+   "last_push": "2026-12-28",
+   "files_mb": 19.0
   },
   {
    "repo": "trailofbits/skills",
@@ -280,7 +280,7 @@
    ],
    "note": "A marketplace of many plugins: install only the ones needed.",
    "status": "ok",
-   "stars": 9165,
+   "stars": 9199,
    "license": "CC-BY-SA-4.0",
    "last_push": "2026-12-23",
    "files_mb": 10.0
@@ -298,9 +298,9 @@
    ],
    "note": null,
    "status": "ok",
-   "stars": 84116,
+   "stars": 84454,
    "license": "MIT",
-   "last_push": "2026-12-22",
+   "last_push": "2026-12-26",
    "files_mb": 36.0
   },
   {
@@ -316,7 +316,7 @@
    ],
    "note": "Around 50 skills, so check the context cost after installing.",
    "status": "ok",
-   "stars": 68548,
+   "stars": 68991,
    "license": "MIT",
    "last_push": "2026-12-25",
    "files_mb": 8.3
@@ -333,9 +333,9 @@
    ],
    "note": "Very large. Pick single skills when the installer asks.",
    "status": "ok",
-   "stars": 61783,
+   "stars": 62022,
    "license": "MIT",
-   "last_push": "2026-12-21",
+   "last_push": "2026-12-28",
    "files_mb": 291.2
   },
   {
@@ -352,7 +352,7 @@
    ],
    "note": "No single license for the repo: each skill has its own.",
    "status": "ok",
-   "stars": 212371,
+   "stars": 213059,
    "license": null,
    "last_push": "2026-12-22",
    "files_mb": 13.2

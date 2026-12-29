@@ -42,7 +42,7 @@ claude plugin install NAME@claude-plugins-official
 | `claude-code-setup` | Suggests hooks, skills and agents for a project | claude-automation-recommender |
 | `agent-sdk-dev` | Starts and checks Agent SDK apps | new-sdk-app |
 | `playwright` | Controls a browser for testing. Needs Node.js | None, it adds browser tools |
-| `superpowers` | A full method for bigger builds. The original also loads a guide at every start, which my copy leaves out | brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, using-git-worktrees, requesting-code-review, receiving-code-review, verification-before-completion, finishing-a-development-branch, writing-skills, diagnosing-superpowers |
+| `superpowers` | A full method for bigger builds. The original also loads a guide at every start, which my copy leaves out | brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, using-git-worktrees, requesting-code-review, receiving-code-review, verification-before-completion, finishing-a-development-branch, writing-skills, diagnosing-superpowers, using-superpowers |
 | `mattpocock-skills` | Short skills for planning, building and reviewing | ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs, grilling, handoff, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, teach, to-questionnaire, to-spec, to-tickets, triage, wait-what, wayfinder, wizard, writing-for-agents |
 
 The skill names come from my copies, so the current version may differ slightly.
@@ -77,7 +77,7 @@ Run both commands for the one you want.
 
 | Tool | What it does | Commands |
 |---|---|---|
-| [ponytail](https://github.com/DietrichGebert/ponytail) | Smallest change that solves a coding task | `claude plugin marketplace add DietrichGebert/ponytail`<br>`claude plugin install ponytail@ponytail` |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | Smallest change that solves a coding task: ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help. My copy also has ponytail-task-to-pr | `claude plugin marketplace add DietrichGebert/ponytail`<br>`claude plugin install ponytail@ponytail` |
 | [unslop](https://github.com/heydamir/unslop) | Makes screens look designed, not generated | `claude plugin marketplace add heydamir/unslop`<br>`claude plugin install unslop@heydamir` |
 | [obsidian](https://github.com/obsidianmd/obsidian-skills) | Works with Obsidian notes: defuddle, json-canvas, knap, obsidian-bases, obsidian-cli, obsidian-headless, obsidian-markdown | `claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
 | [humanizer](https://github.com/blader/humanizer) | Makes stiff text read naturally | `claude plugin marketplace add blader/humanizer`<br>`claude plugin install humanizer@humanizer` |
@@ -86,7 +86,7 @@ Run both commands for the one you want.
 
 ### Tools to install from their own page
 
-I use my own repackaged copies of most of these, so follow each project's instructions.
+I use my own repackaged copies of most of these, in bundles called `core-kit`, `design-kit` and `everyday-kit` that are not published. Follow each project's instructions instead.
 
 | Tool | What it does |
 |---|---|

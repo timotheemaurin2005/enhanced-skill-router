@@ -32,7 +32,7 @@ Which one do you need? **Know-how** you repeat: a skill. **Something that must h
 
 ## Set up for the first time
 
-Install the plugin with the two commands in the [README](README.md#start-in-two-minutes), start a new session, and type `/setup-check:start`. Then:
+Install the plugin with the two commands in the [README](README.md#install), start a new session, and type `/setup-check:start`. Then:
 
 1. **It looks** at what you already have.
 2. **It asks 3 questions**: what you do most, which apps or files that involves and whether any of it is confidential, and what annoys you. Everyday words are fine.
@@ -44,7 +44,7 @@ Changed your mind? Say "undo" or "switch off NAME".
 
 ## Run your first check
 
-1. Install the plugin with the two commands in the [README](README.md#start-in-two-minutes), then start a new session.
+1. Install the plugin with the two commands in the [README](README.md#install), then start a new session.
 2. Open the project you use most. The check reads that project's memory and `CLAUDE.md`.
 3. Type `/setup-check:setup-check`.
 4. Claude may ask to run two local Python commands. The first scans your setup. The second asks Claude Code what fills your context.

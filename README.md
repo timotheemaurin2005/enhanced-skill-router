@@ -4,31 +4,67 @@ A Claude Code plugin that tells you whether your setup fits how you work, and ho
 
 It compares your memory and real usage with the plugins, skills, connectors and hooks you have installed. You get a one-minute answer in plain words: is it good, and what are the 3 most useful changes, if any? It changes only what you say yes to.
 
-## Start in two minutes
+## Install
 
-You need [Claude Code](https://code.claude.com/docs/en/overview) 2.1.220 or later (terminal or the desktop Code tab) and Python 3.9 or later. Run `claude --version` to check, and `claude update` to update.
+**You need:** [Claude Code](https://code.claude.com/docs/en/overview) 2.1.220 or later, and Python 3.9 or later.
+
+**1. Open a terminal** (on a Mac, the Terminal app) and check both versions. If Claude Code is older, run `claude update`.
+
+```bash
+claude --version
+```
+
+```bash
+python3 --version
+```
+
+**2. Add this repo as a source.**
 
 ```bash
 claude plugin marketplace add timotheemaurin2005/setup-check
 ```
 
+**3. Install the plugin.**
+
 ```bash
 claude plugin install setup-check@setup-check
 ```
 
-Start a new session. **New to Claude Code?** Type this. It looks at what you have, asks 3 short questions, and suggests a few add-ons. It installs only what you say yes to.
+**4. Check that it is there.** You should see `setup-check@setup-check` with the status `enabled`.
 
-```
-/setup-check:start
-```
-
-**Already using it?** Check your setup with:
-
-```
-/setup-check:setup-check
+```bash
+claude plugin list
 ```
 
-You can also just ask "is my Claude setup right for me?". The [user guide](GUIDE.md) explains the report and every option.
+**5. Start a new Claude Code session**, in the terminal or the desktop app's Code tab. Plugins load at the start, so a session that was already open won't have it.
+
+## Use it
+
+Type one of these in Claude Code, not in the plain terminal:
+
+| Type this | When |
+|---|---|
+| `/setup-check:start` | You are new. It asks 3 short questions, then suggests a few add-ons |
+| `/setup-check:setup-check` | You already use Claude Code and want your setup checked |
+
+It installs or changes only what you say yes to. The [user guide](GUIDE.md) explains the report and every option. For a real example, see [my own setup](MY-SETUP.md): the plugins, skills, agents and hooks I use, with install commands.
+
+**Optional: turn on the coach**, which names a fitting skill while you work. Then start a new session.
+
+```bash
+claude plugin install setup-check@setup-check --config coach=true
+```
+
+## Update, switch off or remove
+
+| To | Run |
+|---|---|
+| Update | `claude plugin marketplace update setup-check`, then `claude plugin update setup-check@setup-check` |
+| Switch off | `claude plugin disable setup-check@setup-check` |
+| Switch on again | `claude plugin enable setup-check@setup-check` |
+| Remove | `claude plugin uninstall setup-check@setup-check` |
+
+Start a new session afterwards. If something doesn't work, see [If something goes wrong](GUIDE.md#if-something-goes-wrong).
 
 ## What it does
 
@@ -86,6 +122,7 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 | `skills/setup-check/scripts/coach.py`, `hooks/` | The optional coach |
 | `hooks/suggest.ts` | Suggestions while you type |
 | `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
+| `MY-SETUP.md` | The author's own setup, as an example. Written by hand |
 | `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
 
 To suggest a repo for the log, open an issue saying what it does and who it helps.

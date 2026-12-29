@@ -97,6 +97,37 @@ Start a new session afterwards. If something doesn't work, see [If something goe
 - **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested. Installing one add-on and switching it off again was tested once from start to finish, in a throwaway setup.
 - **No proof yet that it beats asking Claude directly.** In a small test, Claude without the plugin did as well on 2 of 3 scenarios. The plugin passes its safety scenarios. Its plain-word report has been tested on made-up users, not yet on real beginners. See the [eval results](evals/RESULTS.md).
 
+## How it fits together
+
+```mermaid
+graph TD
+  subgraph You type
+    start["/setup-check:start<br>guided setup"]
+    check["/setup-check:setup-check<br>the check"]
+  end
+  start -- follows its rules --> check
+  start --> scan
+  check --> scan["scan.py<br>looks at your setup"]
+  check -- when asked for more --> details["details.md<br>longer report"]
+  start --> log["REPOS.md<br>repo log"]
+  check --> log
+  job["GitHub job<br>Monday and Thursday"] --> refresh["refresh_repos.py"] --> log
+  coach["coach.py<br>optional coach"] <--> scan
+  suggest["suggest.ts<br>suggestions while typing"]
+  evals["evals/<br>test scenarios"] -. test .-> start
+  evals -. test .-> check
+  evals -. test .-> coach
+  tests["tests/"] -. test .-> scan
+  tests -. test .-> suggest
+```
+
+This is the short version. The full map has 360 items and 709 links, made with [graphify](https://github.com/Graphify-Labs/graphify) on 2026-12-29:
+
+![The full project map: coloured dots for each part, grouped by topic and joined by lines](docs/graph/graph.png)
+
+- **Explore it:** download [graph.html](docs/graph/graph.html) (the download button is at the top right) and open it in a browser. You need to be online, because it loads its drawing library from the web.
+- **Read it:** the [report](docs/graph/GRAPH_REPORT.md) lists the most connected parts and the groups. 18% of the links are the model's inference, marked `INFERRED`.
+
 ## Develop
 
 ```bash
@@ -122,6 +153,7 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 | `skills/setup-check/scripts/coach.py`, `hooks/` | The optional coach |
 | `hooks/suggest.ts` | Suggestions while you type |
 | `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
+| `docs/graph/` | The project map. A snapshot: it does not update by itself |
 | `MY-SETUP.md` | The author's own setup, as an example. Written by hand |
 | `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
 

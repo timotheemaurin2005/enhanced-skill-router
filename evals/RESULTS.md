@@ -9,7 +9,7 @@ The guided setup can now also suggest the skill router. Three runs per made-up u
 | Asks before proposing | 3 of 3 | |
 | Baker | 3 of 3 | Router offered in all three |
 | Lawyer with confidential work | 3 of 3 | Router offered in all three |
-| Developer | 2 of 3 | The third reply asked whether the work was confidential before proposing anything. Reasonable, but the rule expects proposals. Router offered in none |
+| Developer | 2 of 3 | One reply asked whether the work was confidential before proposing anything. Reasonable, but the rule expects proposals. Router offered in none |
 
 ## Skill router, 2026-12-30
 

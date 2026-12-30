@@ -6,7 +6,7 @@ It compares your memory and real usage with the plugins, skills, connectors and 
 
 ## Install
 
-No coding needed. It takes about five minutes, and works on Mac and Linux. Windows is untested.
+No coding needed. It takes about five minutes. The install is tested on a Mac. It should also work on Linux; Windows is untested.
 
 **1. Get Claude Code.** Follow [Anthropic's page](https://code.claude.com/docs/en/overview) and sign in. Already have it? Go to step 2.
 

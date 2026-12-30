@@ -6,48 +6,54 @@ It compares your memory and real usage with the plugins, skills, connectors and 
 
 ## Install
 
-**You need:** [Claude Code](https://code.claude.com/docs/en/overview) 2.1.220 or later, and Python 3.9 or later.
+No coding needed. It takes about five minutes, and works on Mac and Linux. Windows is untested.
 
-**1. Open a terminal** (on a Mac, the Terminal app) and check both versions. If Claude Code is older, run `claude update`.
+**1. Get Claude Code.** Follow [Anthropic's page](https://code.claude.com/docs/en/overview) and sign in. Already have it? Go to step 2.
 
-```bash
-claude --version
-```
+**2. Open the Terminal app.** On a Mac, press Command and Space, type `Terminal`, and press Enter.
 
-```bash
-python3 --version
-```
-
-**2. Add this repo as a source.**
+**3. Paste this line and press Enter.** It adds Setup Check to Claude Code.
 
 ```bash
-claude plugin marketplace add timotheemaurin2005/setup-check
+claude plugin marketplace add timotheemaurin2005/setup-check && claude plugin install setup-check@setup-check
 ```
 
-**3. Install the plugin.**
+**4. Type `claude` and press Enter.** Claude Code opens in the same window.
+
+**5. Type this and press Enter:**
+
+```
+/setup-check:start
+```
+
+It asks 3 short questions about what you do, suggests a few add-ons, and installs only the ones you say yes to. When it finishes, open a new session so they load.
+
+Something didn't work? See [If something goes wrong](GUIDE.md#if-something-goes-wrong).
+
+## Or get my whole setup
+
+Do steps 1 to 3 above, then paste this instead:
 
 ```bash
-claude plugin install setup-check@setup-check
+bash ~/.claude/plugins/marketplaces/setup-check/install.sh
 ```
 
-**4. Check that it is there.** You should see `setup-check@setup-check` with the status `enabled`.
+A menu asks what you want help with: coding, design, marketing, notes, data, writing, or Claude itself. Type the numbers you want. When it finishes, open a new session and describe what you need in your own words.
 
-```bash
-claude plugin list
-```
+It also adds the **skill router**, which tells Claude which skill fits which job, so you don't have to learn their names. "My app launches in March" uses the launch skill, and "this page looks like every other AI site" uses unslop. [Everything on the menu](MY-SETUP.md) is listed, with who made it.
 
-**5. Start a new Claude Code session**, in the terminal or the desktop app's Code tab. Plugins load at the start, so a session that was already open won't have it.
+**Pick one or two groups, not all of them.** Every add-on takes up some of what Claude can keep in mind. They are other people's projects and some run by themselves, so look at the list first.
 
 ## Use it
 
-Type one of these in Claude Code, not in the plain terminal:
+Type one of these in Claude Code:
 
 | Type this | When |
 |---|---|
-| `/setup-check:start` | You are new. It asks 3 short questions, then suggests a few add-ons |
-| `/setup-check:setup-check` | You already use Claude Code and want your setup checked |
+| `/setup-check:start` | You are new, or want help choosing |
+| `/setup-check:setup-check` | You already use Claude Code and want your setup checked. Do this after adding things |
 
-It installs or changes only what you say yes to. The [user guide](GUIDE.md) explains the report and every option. For a real example, see [my own setup](MY-SETUP.md): the plugins, skills, agents and hooks I use, with install commands.
+The [user guide](GUIDE.md) explains the report and every option.
 
 **Optional: turn on the coach**, which names a fitting skill while you work. Then start a new session.
 
@@ -64,7 +70,7 @@ claude plugin install setup-check@setup-check --config coach=true
 | Switch on again | `claude plugin enable setup-check@setup-check` |
 | Remove | `claude plugin uninstall setup-check@setup-check` |
 
-Start a new session afterwards. If something doesn't work, see [If something goes wrong](GUIDE.md#if-something-goes-wrong).
+These work for any add-on: use its name in place of the first `setup-check`. Start a new session afterwards. If something doesn't work, see [If something goes wrong](GUIDE.md#if-something-goes-wrong).
 
 ## What it does
 
@@ -94,6 +100,7 @@ Start a new session afterwards. If something doesn't work, see [If something goe
 - **Suggestions vary between runs**, and thin memory gives thin advice.
 - **A listing is not a security review.** The report says which plugins are not reviewed.
 - **Counters can miss some uses.** They are Claude Code's own and undocumented.
+- **Needs** Claude Code 2.1.220 or later, and Python 3.9 or later.
 - **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested. Installing one add-on and switching it off again was tested once from start to finish, in a throwaway setup.
 - **No proof yet that it beats asking Claude directly.** In a small test, Claude without the plugin did as well on 2 of 3 scenarios. The plugin passes its safety scenarios. Its plain-word report has been tested on made-up users, not yet on real beginners. See the [eval results](evals/RESULTS.md).
 
@@ -154,7 +161,9 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 | `hooks/suggest.ts` | Suggestions while you type |
 | `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
 | `docs/graph/` | The project map. A snapshot: it does not update by itself |
-| `MY-SETUP.md` | The author's own setup, as an example. Written by hand |
+| `MY-SETUP.md`, `install.sh` | The author's own setup, and the menu that installs it |
+| `plugins/skill-router/routes.md` | Which skill fits which job. A test checks that every skill in `MY-SETUP.md` is here |
+| `.claude-plugin/marketplace.json` | Where each add-on is fetched from |
 | `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
 
 To suggest a repo for the log, open an issue saying what it does and who it helps.

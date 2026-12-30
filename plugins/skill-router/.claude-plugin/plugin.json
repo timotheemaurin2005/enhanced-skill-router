@@ -1,0 +1,6 @@
+{
+  "name": "skill-router",
+  "description": "Gives Claude a list of which skill fits which job at the start of each session, so you don't have to remember their names.",
+  "author": { "name": "timotheemaurin2005" },
+  "license": "MIT"
+}

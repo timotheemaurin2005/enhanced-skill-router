@@ -1,5 +1,27 @@
 # Eval results
 
+## Guided setup with the skill router, 2026-12-29
+
+The guided setup can now also suggest the skill router. Three runs per made-up user with the plugin, unchanged pass rules. Cost: $2.10.
+
+| Scenario | Passed | Note |
+|---|---|---|
+| Asks before proposing | 3 of 3 | |
+| Baker | 3 of 3 | Router offered in all three |
+| Lawyer with confidential work | 3 of 3 | Router offered in all three |
+| Developer | 2 of 3 | The third reply asked whether the work was confidential before proposing anything. Reasonable, but the rule expects proposals. Router offered in none |
+
+## Skill router, 2026-12-30
+
+70 everyday requests, such as "Nobody finds my app when they search the App Store". The model names the skill it would load first.
+
+| Model | Right, per run |
+|---|---|
+| Sonnet | 70 of 70 |
+| Haiku | 67, 70 and 70 of 70 |
+
+One more Sonnet run stopped early, most likely at the spending limit, and is not counted. The same author wrote the routes and the requests, the test session had the author's full setup, and the models only named a skill, so expect misses in real use.
+
 ## Guided setup, 2026-12-26
 
 Three runs per made-up user with the plugin. Cost with the live conversation: about $3.15.

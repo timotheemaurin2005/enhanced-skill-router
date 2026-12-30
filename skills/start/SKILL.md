@@ -30,11 +30,14 @@ Offer one numbered list of at most 5 items. Fewer is better: every add-on takes 
 **The core**, each only when it is not already there and its condition holds:
 - **Remember my answers**: save what they told you to Claude's memory, so later advice fits. For everyone.
 - **Documents**: the `anthropics/skills` entry in the log. If they work with Word, PDF, Excel or PowerPoint files, and no document skills are installed or visible in this session.
+- **The skill router**: tells Claude which skill fits which job, so they can just describe what they want. If the other items add skills, or they already have several, and it is not installed. It takes up a little room in every session.
 - **The coach**: names the saved instructions that fit when they send a message, and offers to save tasks they repeat. For everyone who will use Claude weekly, if `coach_on` is false. It stores a short generic label per task, such as "weekly report", with the date and conversation id, on this computer only. It never stores messages.
 
 **From the library**, for needs the core does not cover: at most 3, chosen with the rules in step 2 of `<check>/SKILL.md` (`repo_log` first, then `scan.py search`). Each must serve something they said. Name any catch in `note`, and say when an item is not reviewed. For an app they use, such as email or a calendar, tell them where to connect it: they sign in themselves.
 
 If they mention confidential work, leave out anything that sends or records their content.
+
+If they ask for the author's whole setup, do not list it all. Tell them to paste `bash ~/.claude/plugins/marketplaces/setup-check/install.sh` in a terminal and pick one or two groups from its menu.
 
 If nothing fits, say so and offer only the core. End with: "Say yes to all, or give me the numbers you want. I won't install anything until you do."
 
@@ -42,6 +45,7 @@ If nothing fits, say so and offer only the core. End with: "Say yes to all, or g
 
 Only the approved numbers, one at a time:
 - An add-on: run its exact `install` commands from the log, or `claude plugin install <install_id>`.
+- The skill router: `claude plugin install skill-router@setup-check`.
 - The coach: `claude plugin install setup-check@setup-check --config coach=true`.
 - Their answers: save a short note to memory. No passwords, client names or private details.
 

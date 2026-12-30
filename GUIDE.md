@@ -32,11 +32,11 @@ Which one do you need? **Know-how** you repeat: a skill. **Something that must h
 
 ## Set up for the first time
 
-Install the plugin with the two commands in the [README](README.md#install), start a new session, and type `/setup-check:start`. Then:
+Follow the [install steps](README.md#install), start a new session, and type `/setup-check:start`. Then:
 
 1. **It looks** at what you already have.
 2. **It asks 3 questions**: what you do most, which apps or files that involves and whether any of it is confidential, and what annoys you. Everyday words are fine.
-3. **It suggests up to 5 things.** The core set is remembering your answers, tools for Word, PDF, Excel and PowerPoint files if you use them, and the coach. The rest comes from the [repo log](REPOS.md) and the plugin catalogs, only where it serves something you said.
+3. **It suggests up to 5 things.** The core set is remembering your answers, tools for Word, PDF, Excel and PowerPoint files if you use them, the skill router and the coach. The rest comes from the [repo log](REPOS.md) and the plugin catalogs, only where it serves something you said.
 4. **You choose.** Say yes to all, or give the numbers you want. Nothing is installed before that.
 5. **You start.** Open a new session, because add-ons load at the start, and paste the first message it gives you.
 
@@ -44,7 +44,7 @@ Changed your mind? Say "undo" or "switch off NAME".
 
 ## Run your first check
 
-1. Install the plugin with the two commands in the [README](README.md#install), then start a new session.
+1. Follow the [install steps](README.md#install), then start a new session.
 2. Open the project you use most. The check reads that project's memory and `CLAUDE.md`.
 3. Type `/setup-check:setup-check`.
 4. Claude may ask to run two local Python commands. The first scans your setup. The second asks Claude Code what fills your context.
@@ -185,6 +185,10 @@ claude plugin uninstall setup-check@setup-check
 | Typing "check" does something else | Claude takes it as a question about your project. Type the full `/setup-check:setup-check`. |
 | `/setup-check:setup-check` is not found | Start a new session. Then run `claude plugin list` and check that it is enabled. |
 | "python3: command not found" | Install Python 3.9 or later. |
+| "claude: command not found" | Claude Code is not installed yet, or the Terminal window was open before you installed it. Close it and open a new one. |
+| The menu says `FAILED` next to a name | Usually a slow or dropped connection. Run the same line again: it skips what is already there. |
+| "No such file" when you open the menu | Step 3 of the [install steps](README.md#install) has not run yet. Do that first. |
+| Claude feels slower or forgets more after adding a lot | Type `/setup-check:setup-check` and ask what to switch off. |
 | The report says "unknown" | Claude Code has not recorded that yet, or stores it differently in your version. It does not mean zero. |
 | The context part is missing | Type `/context` in your session and ask Claude to explain it. |
 | The desktop app shows more context than the report | The report measures the terminal version. The desktop app can load more tools. Type `/context` there. |

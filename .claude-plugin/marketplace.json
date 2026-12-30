@@ -1,13 +1,192 @@
 {
   "name": "setup-check",
-  "description": "Checks whether your Claude Code setup fits how you work.",
-  "owner": { "name": "timotheemaurin2005" },
+  "description": "Setup Check, the skill router, and the tools the author uses, each fetched from its own project.",
+  "owner": {
+    "name": "timotheemaurin2005"
+  },
   "plugins": [
     {
       "name": "setup-check",
       "source": "./",
       "description": "Compares your memory and real usage with your installed setup, then suggests what to add, switch off or fix.",
       "category": "productivity"
+    },
+    {
+      "name": "skill-router",
+      "source": "./plugins/skill-router",
+      "description": "Tells Claude which skill fits which job, so you don't have to remember their names."
+    },
+    {
+      "name": "marketing-extras",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/coreyhaines31/marketingskills.git",
+        "path": "skills"
+      },
+      "description": "Seven marketing skills by Corey Haines.",
+      "homepage": "https://github.com/coreyhaines31/marketingskills",
+      "strict": false,
+      "skills": [
+        "./product-marketing",
+        "./launch",
+        "./aso",
+        "./social",
+        "./marketing-ideas",
+        "./customer-research",
+        "./copywriting"
+      ]
+    },
+    {
+      "name": "hallmark",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Nutlope/hallmark.git",
+        "path": "skills"
+      },
+      "description": "Builds new pages that look designed.",
+      "homepage": "https://github.com/Nutlope/hallmark",
+      "strict": false,
+      "skills": [
+        "./hallmark"
+      ]
+    },
+    {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin"
+      },
+      "description": "Critiques, polishes and animates existing pages.",
+      "homepage": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      },
+      "description": "Searches styles, palettes, fonts and UX rules.",
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "taste",
+      "source": {
+        "source": "github",
+        "repo": "senlindesign/taste-skill"
+      },
+      "description": "Explains the design choices behind a website.",
+      "homepage": "https://github.com/senlindesign/taste-skill",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "astryx",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/meta/astryx.git",
+        "path": "plugins/astryx"
+      },
+      "description": "Builds with Meta's React components.",
+      "homepage": "https://github.com/meta/astryx"
+    },
+    {
+      "name": "21st",
+      "source": {
+        "source": "github",
+        "repo": "21st-dev/magic-mcp"
+      },
+      "description": "Finds ready-made React components.",
+      "homepage": "https://github.com/21st-dev/magic-mcp"
+    },
+    {
+      "name": "hairline",
+      "source": {
+        "source": "github",
+        "repo": "lucasmarkes/hairline"
+      },
+      "description": "Interactive line drawings.",
+      "homepage": "https://github.com/lucasmarkes/hairline",
+      "strict": false,
+      "skills": [
+        "./skills/hairline-create",
+        "./skills/hairline-adopt"
+      ]
+    },
+    {
+      "name": "diagram-design",
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      },
+      "description": "Draws diagrams.",
+      "homepage": "https://github.com/cathrynlavery/diagram-design"
+    },
+    {
+      "name": "unslop",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      },
+      "description": "Makes screens look designed, not generated.",
+      "homepage": "https://github.com/heydamir/unslop"
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
+      "description": "Smallest change that solves a coding task.",
+      "homepage": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "name": "graphify",
+      "source": {
+        "source": "github",
+        "repo": "Graphify-Labs/graphify"
+      },
+      "description": "Maps a project so Claude can question it.",
+      "homepage": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "name": "humanizer",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      },
+      "description": "Makes stiff text read naturally.",
+      "homepage": "https://github.com/blader/humanizer"
+    },
+    {
+      "name": "i-have-adhd",
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      },
+      "description": "Next action first, in short numbered steps.",
+      "homepage": "https://github.com/ayghri/i-have-adhd"
+    },
+    {
+      "name": "obsidian",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obsidianmd/obsidian-skills.git",
+        "path": "plugins/obsidian"
+      },
+      "description": "Works with Obsidian notes.",
+      "homepage": "https://github.com/obsidianmd/obsidian-skills"
+    },
+    {
+      "name": "agent-reach",
+      "source": {
+        "source": "github",
+        "repo": "Panniantong/Agent-Reach"
+      },
+      "description": "Reads Reddit, YouTube, X and other sites.",
+      "homepage": "https://github.com/Panniantong/Agent-Reach"
     }
   ]
 }

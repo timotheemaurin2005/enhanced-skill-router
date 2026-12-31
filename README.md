@@ -163,6 +163,7 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 | `docs/graph/` | The project map. A snapshot: it does not update by itself |
 | `MY-SETUP.md`, `install.sh` | The author's own setup, and the menu that installs it |
 | `plugins/skill-router/routes.md` | Which skill fits which job. A test checks that every skill in `MY-SETUP.md` is here |
+| `bench/` | [Compares the skill router](bench/README.md) with Claude Code's own routing. Not run yet |
 | `.claude-plugin/marketplace.json` | Where each add-on is fetched from |
 | `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
 

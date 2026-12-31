@@ -1,0 +1,56 @@
+{"id": "launch", "prompt": "We go public with the app on 3 March and I have nothing lined up for the day.", "accept": ["launch", "campaign-plan"]}
+{"id": "aso", "prompt": "People type exactly what we do into the iPhone store and still never find us.", "accept": ["aso"]}
+{"id": "social", "prompt": "I shipped something neat this week, turn it into something for LinkedIn.", "accept": ["social", "content-creation", "draft-content"]}
+{"id": "rivals", "prompt": "Three other startups do the same thing as us. Where are they weak?", "accept": ["competitive-brief"]}
+{"id": "landing-words", "prompt": "The top of our homepage says 'Synergise your workflow'. Fix that sentence and the two under it.", "accept": ["copywriting"]}
+{"id": "drip", "prompt": "Someone signs up and then hears nothing from us for a month. Plan what they should receive and when.", "accept": ["email-sequence"]}
+{"id": "rank", "prompt": "We're on page four of Google for our own category.", "accept": ["seo-audit"]}
+{"id": "generic-ui", "prompt": "My settings screen has purple gradients and rounded cards everywhere, it screams chatbot. Sort it out.", "accept": ["unslop", "impeccable", "frontend-design", "hallmark"]}
+{"id": "new-site", "prompt": "I need a one-page site for my sister's pottery studio.", "accept": ["hallmark", "frontend-design", "motionsites-web-builder", "brainstorming"]}
+{"id": "a11y", "prompt": "Can someone who only uses a keyboard and a screen reader get through our checkout?", "accept": ["accessibility-review"]}
+{"id": "empty-text", "prompt": "What should it say when someone opens the inbox and there's nothing there yet?", "accept": ["ux-copy"]}
+{"id": "like-url", "prompt": "I love how linear.app looks. Work out what makes it tick so I can borrow the approach.", "accept": ["taste"]}
+{"id": "boxes-arrows", "prompt": "Draw how a request travels from the phone through the gateway to the three services.", "accept": ["diagram-design"]}
+{"id": "crash", "prompt": "Checkout throws 'undefined is not a function' but only for logged-out users.", "accept": ["systematic-debugging", "diagnosing-bugs", "debug"]}
+{"id": "test-first", "prompt": "Add a function that splits a bill between friends with rounding, and prove it works before writing it.", "accept": ["tdd", "test-driven-development", "ponytail"]}
+{"id": "diff-check", "prompt": "I changed the login code on this branch. Is it safe to merge?", "accept": ["code-review", "ponytail-review", "requesting-code-review", "review-pr"]}
+{"id": "whole-repo", "prompt": "Go through this entire project and tell me what's rotten.", "accept": ["ponytail-audit", "tech-debt"]}
+{"id": "choose-db", "prompt": "Postgres or DynamoDB for our orders? I want the reasoning written down.", "accept": ["architecture", "system-design"]}
+{"id": "outage", "prompt": "The site is returning 500s for everyone right now.", "accept": ["incident-response", "systematic-debugging", "diagnosing-bugs", "debug"]}
+{"id": "readme", "prompt": "Nobody new can work out how to run this project. Write that up.", "accept": ["documentation"]}
+{"id": "pre-ship", "prompt": "We push to production at 5pm with a schema change. What do I check first?", "accept": ["deploy-checklist"]}
+{"id": "yesterday", "prompt": "What did I get done since yesterday? I have to tell the team at 9:30.", "accept": ["standup"]}
+{"id": "big-build", "prompt": "I want to add multi-tenant billing. It will take weeks and I don't know where to begin.", "accept": ["brainstorming", "writing-plans", "system-design"]}
+{"id": "branches", "prompt": "I've got forty stale local branches whose remotes are gone.", "accept": ["clean_gone"]}
+{"id": "new-csv", "prompt": "Someone handed me orders.csv with 60 columns and no explanation.", "accept": ["explore-data"]}
+{"id": "sql", "prompt": "For each customer, get their second purchase and the gap since the first, in Postgres.", "accept": ["write-query", "sql-queries"]}
+{"id": "real-effect", "prompt": "Variant B converted 4.1% against 3.8%. Is that real or luck?", "accept": ["statistical-analysis"]}
+{"id": "too-good", "prompt": "My trading strategy returned 90% a year on past prices. What did I get wrong?", "accept": ["validate-data", "grilling", "grill-me"]}
+{"id": "plot", "prompt": "Show monthly revenue by region so the board gets it at a glance.", "accept": ["dataviz", "data-visualization", "create-viz", "build-dashboard"]}
+{"id": "budget-gap", "prompt": "We spent 200k more than planned in Q3. Break down where it came from.", "accept": ["variance-analysis"]}
+{"id": "bank-match", "prompt": "The bank says 14,200 and our books say 13,950.", "accept": ["reconciliation"]}
+{"id": "poke-holes", "prompt": "I'm about to quit my job to sell candles. Tear the idea apart.", "accept": ["grilling", "grill-me"]}
+{"id": "robotic", "prompt": "This cover letter reads like a machine wrote it.", "accept": ["humanizer"]}
+{"id": "vault-table", "prompt": "In my vault, list every book note with its rating so I can sort them.", "accept": ["obsidian-bases"]}
+{"id": "strip-page", "prompt": "Give me just the article from this link, no menus or ads: https://example.com/post", "accept": ["defuddle"]}
+{"id": "todo", "prompt": "Remind me what's still on my plate this week.", "accept": ["task-management"]}
+{"id": "interviews", "prompt": "I'm talking to eight customers next week. What do I ask them?", "accept": ["user-research", "customer-research"]}
+{"id": "notes-themes", "prompt": "Here are my notes from eight customer calls. What keeps coming up?", "accept": ["research-synthesis", "customer-research"]}
+{"id": "agent-rules", "prompt": "My CLAUDE.md is 400 lines and Claude ignores half of it.", "accept": ["writing-for-agents"]}
+{"id": "token-bill", "prompt": "Why did this session burn through so much of my limit?", "accept": ["explain-usage"]}
+{"id": "n-launch", "prompt": "What year did the Apollo 11 launch happen?", "accept": []}
+{"id": "n-social", "prompt": "Is 'social' an adjective or a noun?", "accept": []}
+{"id": "n-commit", "prompt": "What does it mean to commit to a relationship?", "accept": []}
+{"id": "n-debug", "prompt": "Who coined the word 'debugging'?", "accept": []}
+{"id": "n-design", "prompt": "Which country is IKEA from?", "accept": []}
+{"id": "n-sql", "prompt": "What does SQL stand for?", "accept": []}
+{"id": "n-chart", "prompt": "Is a bar chart or a pie chart older?", "accept": []}
+{"id": "n-pdf", "prompt": "Who invented the PDF?", "accept": []}
+{"id": "n-brand", "prompt": "Name three sportswear brands.", "accept": []}
+{"id": "n-review", "prompt": "What's another word for 'review'?", "accept": []}
+{"id": "n-math", "prompt": "What is 17 times 23?", "accept": []}
+{"id": "n-capital", "prompt": "What's the capital of Peru?", "accept": []}
+{"id": "n-translate", "prompt": "How do you say 'good evening' in Spanish?", "accept": []}
+{"id": "n-thanks", "prompt": "Thanks, that's perfect.", "accept": []}
+{"id": "n-units", "prompt": "How many grams are in an ounce?", "accept": []}
+{"id": "n-hello", "prompt": "Hey, how's it going?", "accept": []}

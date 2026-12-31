@@ -22,6 +22,8 @@ The guided setup can now also suggest the skill router. Three runs per made-up u
 
 One more Sonnet run stopped early, most likely at the spending limit, and is not counted. The same author wrote the routes and the requests, the test session had the author's full setup, and the models only named a skill, so expect misses in real use.
 
+There was no run without the router, so this does not show that the router helps. [The benchmark](../bench/README.md) is built to test that.
+
 ## Guided setup, 2026-12-26
 
 Three runs per made-up user with the plugin. Cost with the live conversation: about $3.15.

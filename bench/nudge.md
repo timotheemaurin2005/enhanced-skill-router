@@ -1,0 +1,1 @@
+Before starting a task that matches one of your installed skills, load the skill without being asked, and name it in a few words. One skill per job, two at most. Skip for quick questions. If none fits, carry on without one.

@@ -29,7 +29,7 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 | `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
 | `docs/graph/` | The project map. A snapshot: it does not update by itself |
 | `MY-SETUP.md`, `install.sh` | The author's own setup, and the menu that installs it |
-| `plugins/skill-router/routes.md` | Which skill fits which job. A test checks that every skill in `MY-SETUP.md` is here |
+| `plugins/skill-router/routes.md` | Which skill fits which job. A test checks that every skill in `MY-SETUP.md` is here. After a change, raise `version` in its `plugin.json`, or people don't get the update |
 | `bench/` | [Tests of the skill router](bench/README.md), with the raw results |
 | `.claude-plugin/marketplace.json` | Where each add-on is fetched from |
 | `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |

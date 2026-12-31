@@ -1,6 +1,11 @@
 {
   "name": "skill-router",
-  "description": "Gives Claude a list of which skill fits which job at the start of each session, so you don't have to remember their names.",
+  "displayName": "Enhanced Skill Router",
+  "version": "0.4.0",
+  "description": "Gives Claude a readable list of which skill fits which job at the start of each session, so you can describe what you want without remembering skill names.",
   "author": { "name": "timotheemaurin2005" },
-  "license": "MIT"
+  "homepage": "https://github.com/timotheemaurin2005/enhanced-skill-router",
+  "repository": "https://github.com/timotheemaurin2005/enhanced-skill-router",
+  "license": "MIT",
+  "keywords": ["skills", "routing", "productivity"]
 }

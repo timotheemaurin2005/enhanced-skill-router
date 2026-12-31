@@ -69,6 +69,19 @@ class RouterBenchTest(unittest.TestCase):
             for skill in p["accept"]:
                 self.assertNotRegex(p["prompt"].lower(), rf"\b{re.escape(skill)}\b", p["id"])
 
+    def test_published_numbers_match_the_raw_results(self):
+        out = subprocess.run([sys.executable, str(BENCH), "report", "--out", str(ROOT / "bench/results/2026-12-31-sonnet.jsonl")],
+                             capture_output=True, text=True, check=True).stdout
+        page = (ROOT / "bench/README.md").read_text()
+        for line in re.findall(r"^\| (?:default|nudge|router).*%.*|^\| \w+ vs .*", out, re.M):
+            self.assertIn(line, page)
+        rates = {a: re.search(rf"^\| {a} \| (\d+%)", out, re.M)[1] for a in ("default", "nudge", "router")}
+        for name in ("README.md", "evals/RESULTS.md"):
+            self.assertIn("| {default} | {nudge} | {router} |".format(**rates), (ROOT / name).read_text())
+        runs = json.loads((ROOT / "bench/results/2026-12-31-router-eval.json").read_text())
+        first = {arm: sum(r["passed"] for n, rs in d["scenarios"].items() if n.startswith("picks") for r in rs) for arm, d in runs.items()}
+        self.assertIn(f"{first['router']} of 9 runs, against {first['no router']} of 9", (ROOT / "README.md").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

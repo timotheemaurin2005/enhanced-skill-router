@@ -1,5 +1,6 @@
 __pycache__/
 .DS_Store
-evals/results/
+**/evals/results/
 tsconfig.json
 .claude-plugin/types/
+bench/results.jsonl

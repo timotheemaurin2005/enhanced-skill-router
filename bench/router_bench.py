@@ -15,6 +15,7 @@ import sys
 import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +40,21 @@ def enabled_plugins():
     return sorted({p["id"] for p in json.loads(out) if p.get("enabled")})
 
 
+@lru_cache
+def account_plugins():
+    """Folders of plugins synced from the claude.ai account. They load only with the user's settings, which runs leave out."""
+    out = subprocess.run(["claude", "plugin", "list", "--json"], capture_output=True, text=True, check=True).stdout
+    on = [p for p in json.loads(out) if p.get("enabled")]
+    local = {p["id"].split("@")[0] for p in on if not p["id"].endswith("@synced")} | {"skill-router"}
+    return [p["installPath"] for p in on if p["id"].endswith("@synced") and p["id"].split("@")[0] not in local]
+
+
+def hidden_skills():
+    """Skills the model can load but Claude Code does not list, because people cannot start them."""
+    files = [f for d in account_plugins() for f in Path(d).glob("skills/*/SKILL.md")]
+    return {f.parent.name for f in files if "user-invocable: false" in f.read_text()}
+
+
 def settings(arm, plugins):
     text = ARMS[arm]
     hooks = {"PreToolUse": [{"matcher": "*", "hooks": [
@@ -57,7 +73,7 @@ def parse(stream):
         except ValueError:
             continue
         if e.get("type") == "system" and e.get("subtype") == "init":
-            row["installed"] = sorted({bare(s) for s in e.get("skills") or e.get("slash_commands") or []})
+            row["installed"] = sorted({bare(s) for k in ("skills", "slash_commands") for s in e.get(k) or []} | hidden_skills())
             row["plugins"] = sorted(p["name"] for p in e.get("plugins", []))
         elif e.get("type") == "assistant" and not e.get("parent_tool_use_id"):
             for block in e["message"]["content"]:
@@ -76,7 +92,8 @@ def one(arm, prompt, model, plugins):
         cmd = ["claude", "-p", prompt, "--model", model, "--output-format", "stream-json", "--verbose", "--max-turns", "3",
                "--no-session-persistence", "--strict-mcp-config", "--permission-mode", "dontAsk",
                # Leaves out personal hooks and CLAUDE.md, so a run writes no handoff notes. Plugins are passed in settings.
-               "--setting-sources", "project", "--settings", json.dumps(settings(arm, plugins))]
+               "--setting-sources", "project", "--settings", json.dumps(settings(arm, plugins)),
+               *(x for d in account_plugins() for x in ("--plugin-dir", d))]
         try:
             done = subprocess.run(cmd, cwd=empty, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
         except subprocess.TimeoutExpired:
@@ -104,6 +121,10 @@ def check(args):
         problems.append("the arms do not have the same plugins and skills")
     if not seen["default"][1]:
         problems.append("no skills loaded")
+    left_out = [p["id"] for p in load(HERE / "prompts.jsonl") if p["accept"] and not set(p["accept"]) & set(seen["default"][1])]
+    print(f"Tasks with no fitting skill installed: {', '.join(left_out) or 'none'}")
+    if len(left_out) > 4:
+        problems.append("too many tasks would be left out")
     print("\n".join(problems) or "OK: the arms differ only in how they route.")
     return bool(problems)
 

@@ -1,5 +1,28 @@
 # Eval results
 
+## Does the skill router help? 2026-12-31
+
+**Benchmark**, 152 real sessions with Sonnet. How often Claude loaded a suitable skill by itself:
+
+| Nothing added | Three-sentence reminder | Router |
+|---|---|---|
+| 26% | 58% | 55% |
+
+The router clearly beats nothing (+29 points, 95% interval +10 to +48). It does not beat the reminder, so it **failed** the rule set in advance. [Tables, method and raw data](../bench/README.md).
+
+**Router eval**, 3 runs per scenario with Sonnet. Cost: $1.24. It passed again after five add-ons were added to the list. [Scenarios and rules](../bench/router-eval/README.md), [raw data](../bench/results/2026-12-31-router-eval.json).
+
+| Scenario | With router | Without |
+|---|---|---|
+| Takes the first choice: web page | 3 of 3 | 0 of 3 |
+| Takes the first choice: bug | 3 of 3 | 2 of 3 |
+| Takes the first choice: blog post | 3 of 3 | 2 of 3 |
+| Quick question loads nothing | 3 of 3 | 3 of 3 |
+| Named skill is not installed | 3 of 3 | 3 of 3 |
+| User says no skills | 3 of 3 | 3 of 3 |
+
+Most of the difference comes from one scenario, the web page. The skills were made up so that only the routes could decide between them, which makes this a test of whether Claude follows the list, not of whether the list is right.
+
 ## Guided setup with the skill router, 2026-12-29
 
 The guided setup can now also suggest the skill router. Three runs per made-up user with the plugin, unchanged pass rules. Cost: $2.10.
@@ -22,7 +45,7 @@ The guided setup can now also suggest the skill router. Three runs per made-up u
 
 One more Sonnet run stopped early, most likely at the spending limit, and is not counted. The same author wrote the routes and the requests, the test session had the author's full setup, and the models only named a skill, so expect misses in real use.
 
-There was no run without the router, so this does not show that the router helps. [The benchmark](../bench/README.md) is built to test that.
+There was no run without the router, so this does not show that the router helps. The benchmark above does, and scored far lower, because there Claude had to load a skill without being asked for one.
 
 ## Guided setup, 2026-12-26
 

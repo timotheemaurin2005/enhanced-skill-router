@@ -1,8 +1,14 @@
 # Setup Check
 
-A Claude Code plugin that tells you whether your setup fits how you work, and how to improve it.
+**Find out whether your Claude Code setup fits how you work, and fix what doesn't.** Free, and made for people who don't follow AI closely.
 
-It compares your memory and real usage with the plugins, skills, connectors and hooks you have installed. You get a one-minute answer in plain words: is it good, and what are the 3 most useful changes, if any? It changes only what you say yes to.
+| | |
+|---|---|
+| **New to Claude Code?** | Answer 3 questions, get a small set of add-ons that suits you |
+| **Already use it?** | Get a one-minute check in plain words: is it good, and what are the 3 most useful changes, if any? |
+| **Forget which skill to use?** | The skill router picks for you. Just describe what you want |
+
+It looks at your memory and real usage, not at a generic list. It changes only what you say yes to.
 
 ## Install
 
@@ -38,11 +44,33 @@ Do steps 1 to 3 above, then paste this instead:
 bash ~/.claude/plugins/marketplaces/setup-check/install.sh
 ```
 
-A menu asks what you want help with: coding, design, marketing, notes, data, writing, or Claude itself. Type the numbers you want. When it finishes, open a new session and describe what you need in your own words.
+A menu asks what you want help with: coding, design, marketing, notes, data, writing, Claude itself, business, video or APIs. Type the numbers you want. When it finishes, open a new session and describe what you need in your own words.
 
-It also adds the **skill router**, which tells Claude which skill fits which job, so you don't have to learn their names. "My app launches in March" uses the launch skill, and "this page looks like every other AI site" uses unslop. [Everything on the menu](MY-SETUP.md) is listed, with who made it.
+It also adds the **skill router**, so you can describe what you want without knowing any skill names. [Everything on the menu](MY-SETUP.md) is listed, with who made it.
 
 **Pick one or two groups, not all of them.** Every add-on takes up some of what Claude can keep in mind. They are other people's projects and some run by themselves, so look at the list first.
+
+## Why not just use Claude Code as it comes?
+
+**How Claude finds a skill today.** Each session starts with the names and short descriptions of your skills. There is no search: Claude reads your request next to that list and decides whether to open one. Often it does the job itself and opens nothing. With many skills, some descriptions [get dropped to save room](https://code.claude.com/docs/en/skills), which makes a match less likely.
+
+**What the skill router fixes.** At the start of each session it tells Claude to load a fitting skill without being asked, and which one to use for which job.
+
+| In 152 real sessions | As it comes | Three-sentence reminder | Skill router |
+|---|---|---|---|
+| Loaded a suitable skill by itself | 26% | 58% | 55% |
+
+The router doubles it. A short reminder does as well, so what the list adds is a say in *which* skill: Claude took its first choice in 9 of 9 runs, against 4 of 9 without it. For example, "Nobody new can work out how to run this project. Write that up." loaded nothing before, and the documentation skill with the router. These are small tests with one model, of which skill loads, not whether the work gets better. [Examples and raw outputs](bench/results/README.md), [method and limits](bench/README.md).
+
+**And it gives the router more to pick from.** A good setup is a few parts that each do one job:
+
+| Part | What it is for | Example from the menu |
+|---|---|---|
+| **Skills** | Know-how Claude opens when it needs it | `systematic-debugging` for a bug, `status-report` for a weekly update, `launch` for a release |
+| **Plugins** | A bundle of skills and tools, installed in one go | Superpowers for big builds, HyperFrames for video |
+| **Hooks** | Something that must happen every time | The skill router at each start. Your own could run the tests after each edit |
+| **Agents** | A helper with one narrow job | `silent-failure-hunter` looks for errors that get hidden |
+| **Connectors** | Access to another app | Postman for testing web APIs |
 
 ## Use it
 
@@ -104,69 +132,11 @@ These work for any add-on: use its name in place of the first `setup-check`. Sta
 - **Early version, used on macOS only.** The unit tests also pass on Linux. Windows is untested. Installing one add-on and switching it off again was tested once from start to finish, in a throwaway setup.
 - **No proof yet that it beats asking Claude directly.** In a small test, Claude without the plugin did as well on 2 of 3 scenarios. The plugin passes its safety scenarios. Its plain-word report has been tested on made-up users, not yet on real beginners. See the [eval results](evals/RESULTS.md).
 
-## How it fits together
+## More
 
-```mermaid
-graph TD
-  subgraph You type
-    start["/setup-check:start<br>guided setup"]
-    check["/setup-check:setup-check<br>the check"]
-  end
-  start -- follows its rules --> check
-  start --> scan
-  check --> scan["scan.py<br>looks at your setup"]
-  check -- when asked for more --> details["details.md<br>longer report"]
-  start --> log["REPOS.md<br>repo log"]
-  check --> log
-  job["GitHub job<br>Monday and Thursday"] --> refresh["refresh_repos.py"] --> log
-  coach["coach.py<br>optional coach"] <--> scan
-  suggest["suggest.ts<br>suggestions while typing"]
-  evals["evals/<br>test scenarios"] -. test .-> start
-  evals -. test .-> check
-  evals -. test .-> coach
-  tests["tests/"] -. test .-> scan
-  tests -. test .-> suggest
-```
-
-This is the short version. The full map has 360 items and 709 links, made with [graphify](https://github.com/Graphify-Labs/graphify) on 2026-12-29:
-
-![The full project map: coloured dots for each part, grouped by topic and joined by lines](docs/graph/graph.png)
-
-- **Explore it:** download [graph.html](docs/graph/graph.html) (the download button is at the top right) and open it in a browser. You need to be online, because it loads its drawing library from the web.
-- **Read it:** the [report](docs/graph/GRAPH_REPORT.md) lists the most connected parts and the groups. 18% of the links are the model's inference, marked `INFERRED`.
-
-## Develop
-
-```bash
-python3 -m unittest discover tests
-```
-
-```bash
-claude plugin test .
-```
-
-Evals call the model on your plan and need Claude Code 2.1.269 or later:
-
-```bash
-claude plugin eval . --runs 1 --scaffold --allow-tools Bash
-```
-
-| Path | What it is |
-|---|---|
-| `skills/setup-check/SKILL.md` | The instructions for the check |
-| `skills/start/SKILL.md` | The instructions for the guided setup |
-| `skills/setup-check/details.md` | The longer report, read only when asked for |
-| `skills/setup-check/scripts/scan.py` | The local scan |
-| `skills/setup-check/scripts/coach.py`, `hooks/` | The optional coach |
-| `hooks/suggest.ts` | Suggestions while you type |
-| `skills/setup-check/repos.json` | The repo log. Edit this one; `REPOS.md` is generated |
-| `docs/graph/` | The project map. A snapshot: it does not update by itself |
-| `MY-SETUP.md`, `install.sh` | The author's own setup, and the menu that installs it |
-| `plugins/skill-router/routes.md` | Which skill fits which job. A test checks that every skill in `MY-SETUP.md` is here |
-| `bench/` | [Compares the skill router](bench/README.md) with Claude Code's own routing. Not run yet |
-| `.claude-plugin/marketplace.json` | Where each add-on is fetched from |
-| `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
-
-To suggest a repo for the log, open an issue saying what it does and who it helps.
+- [User guide](GUIDE.md): the report and every option
+- [Everything on the menu](MY-SETUP.md): 38 add-ons and who made them
+- [Test results](evals/RESULTS.md) and [skill router benchmark](bench/README.md), with raw data
+- [Working on it](CONTRIBUTING.md): tests, file list and project map
 
 MIT license.

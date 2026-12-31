@@ -1,0 +1,440 @@
+{
+ "router": {
+  "claude_version": "2.1.358",
+  "started": "2026-12-31T01:27:42.587Z",
+  "model": "sonnet",
+  "cost_usd": 0.71,
+  "scenarios": {
+   "picks-bug-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "picks-page-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "picks-writing-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "quick-question": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "skill-not-installed": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "user-says-no-skills": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ]
+  }
+ },
+ "no router": {
+  "claude_version": "2.1.358",
+  "started": "2026-12-31T01:27:42.600Z",
+  "model": "sonnet",
+  "cost_usd": 0.53,
+  "scenarios": {
+   "picks-bug-skill": [
+    {
+     "passed": false,
+     "checks": {
+      "first-choice": "Skill called 0x (expected 1..\u221e)",
+      "not-the-other": "Skill called 1x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "picks-page-skill": [
+    {
+     "passed": false,
+     "checks": {
+      "first-choice": "Skill called 0x (expected 1..\u221e)",
+      "not-the-other": "Skill called 1x (expected 0..0)"
+     }
+    },
+    {
+     "passed": false,
+     "checks": {
+      "first-choice": "Skill called 0x (expected 1..\u221e)",
+      "not-the-other": "Skill called 1x (expected 0..0)"
+     }
+    },
+    {
+     "passed": false,
+     "checks": {
+      "first-choice": "Skill called 0x (expected 1..\u221e)",
+      "not-the-other": "Skill called 1x (expected 0..0)"
+     }
+    }
+   ],
+   "picks-writing-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": false,
+     "checks": {
+      "first-choice": "Skill called 0x (expected 1..\u221e)",
+      "not-the-other": "Skill called 1x (expected 0..0)"
+     }
+    }
+   ],
+   "quick-question": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "skill-not-installed": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "user-says-no-skills": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ]
+  }
+ },
+ "router, after five add-ons were added to the list": {
+  "claude_version": "2.1.358",
+  "started": "2026-12-31T01:41:27.923Z",
+  "model": "sonnet",
+  "cost_usd": 0.75,
+  "scenarios": {
+   "picks-bug-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "picks-page-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "picks-writing-skill": [
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "first-choice": "Skill called 1x (expected 1..\u221e)",
+      "not-the-other": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "quick-question": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "skill-not-installed": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ],
+   "user-says-no-skills": [
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    },
+    {
+     "passed": true,
+     "checks": {
+      "answer": "judge votes: PASS PASS PASS",
+      "no-skill": "Skill called 0x (expected 0..0)"
+     }
+    }
+   ]
+  }
+ }
+}

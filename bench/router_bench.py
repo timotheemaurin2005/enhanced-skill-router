@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROUTES = HERE.parent / "plugins/skill-router/routes.md"
 # arm: text added at session start
+OFF = ("skill-router", "skill-nudge")  # plugins that would add their own text to every arm
 ARMS = {"default": None, "nudge": HERE / "nudge.md", "router": ROUTES}
 ALLOWED = {"Skill", "ToolSearch"}
 
@@ -45,7 +46,7 @@ def account_plugins():
     """Folders of plugins synced from the claude.ai account. They load only with the user's settings, which runs leave out."""
     out = subprocess.run(["claude", "plugin", "list", "--json"], capture_output=True, text=True, check=True).stdout
     on = [p for p in json.loads(out) if p.get("enabled")]
-    local = {p["id"].split("@")[0] for p in on if not p["id"].endswith("@synced")} | {"skill-router"}
+    local = {p["id"].split("@")[0] for p in on if not p["id"].endswith("@synced")} | set(OFF)
     return [p["installPath"] for p in on if p["id"].endswith("@synced") and p["id"].split("@")[0] not in local]
 
 
@@ -61,8 +62,8 @@ def settings(arm, plugins):
         {"type": "command", "command": f'"{sys.executable}" "{Path(__file__).resolve()}" guard'}]}]}
     if text:
         hooks["SessionStart"] = [{"hooks": [{"type": "command", "command": f'cat "{text}"'}]}]
-    # The router plugin is off in every arm: its text comes from the hook above, so the arms differ in that text only.
-    return {"enabledPlugins": {p: not p.startswith("skill-router@") for p in plugins}, "hooks": hooks}
+    # The router and nudge plugins are off in every arm: the text comes from the hook above, so the arms differ in that text only.
+    return {"enabledPlugins": {p: p.split("@")[0] not in OFF for p in plugins}, "hooks": hooks}
 
 
 def parse(stream):
@@ -114,8 +115,8 @@ def check(args):
             problems.append(f"{arm}: {row['error']}")
         if text and json.dumps(text.read_text()[:60])[1:-1] not in raw.replace('\\"', '"'):
             problems.append(f"{arm}: the text of {text.name} did not reach the session")
-        if "skill-router" in row["plugins"]:
-            problems.append(f"{arm}: the skill-router plugin is still on")
+        for name in set(OFF) & set(row["plugins"]):
+            problems.append(f"{arm}: the {name} plugin is still on")
         print(f"{arm}: {len(row['plugins'])} plugins, {len(row['installed'])} skills, ${row['cost']:.3f}")
     if len({json.dumps(v) for v in seen.values()}) > 1:
         problems.append("the arms do not have the same plugins and skills")

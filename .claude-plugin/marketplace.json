@@ -17,6 +17,11 @@
       "description": "Tells Claude which skill fits which job, so you don't have to remember their names."
     },
     {
+      "name": "skill-nudge",
+      "source": "./plugins/skill-nudge",
+      "description": "Reminds Claude to use the skills you already have. A smaller choice than skill-router: use one, not both."
+    },
+    {
       "name": "marketing-extras",
       "source": {
         "source": "git-subdir",

@@ -23,8 +23,15 @@ class SetupTest(unittest.TestCase):
         listed = {f"{name}@{source}" for name, source, _ in ROWS}
         self.assertEqual(listed, set(re.findall(r"[\w-]+@(?:setup-check|claude-plugins-official|knowledge-work-plugins)", script)))
         market = {p["name"] for p in json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]}
-        self.assertEqual(market, {name for name, source, _ in ROWS if source == "setup-check"})
+        # The nudge replaces the router, so the menu, which installs the router, leaves it out.
+        self.assertEqual(market - {"skill-nudge"}, {name for name, source, _ in ROWS if source == "setup-check"})
         self.assertEqual(int(re.search(r"Everything  (\d+) add-ons", script).group(1)), len(ROWS) - 2)
+
+    def test_nudge_hook_prints_the_tested_text(self):
+        plugin = ROOT / "plugins/skill-nudge"
+        hook = json.loads((plugin / "hooks/hooks.json").read_text())["hooks"]["UserPromptSubmit"][0]["hooks"][0]
+        out = subprocess.run(["sh", "-c", hook["command"]], capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "CLAUDE_PLUGIN_ROOT": str(plugin)})
+        self.assertEqual(out.stdout, (ROOT / "bench/nudge.md").read_text())
 
     def test_wrong_group_installs_nothing(self):
         run = subprocess.run(["bash", str(ROOT / "install.sh"), "nonsense"], capture_output=True, text=True,

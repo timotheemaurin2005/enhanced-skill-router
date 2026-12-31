@@ -15,10 +15,10 @@ PROMPTS = [json.loads(line) for line in (ROOT / "bench/prompts.jsonl").read_text
 FAKE = r'''#!%s
 import json, sys
 if sys.argv[1] == "plugin":
-    print(json.dumps([{"id": "a@x", "enabled": True}, {"id": "skill-router@setup-check", "enabled": True}, {"id": "off@x", "enabled": False}]))
+    print(json.dumps([{"id": "a@x", "enabled": True}, {"id": "skill-router@setup-check", "enabled": True}, {"id": "skill-nudge@setup-check", "enabled": True}, {"id": "off@x", "enabled": False}]))
     sys.exit()
 s = json.loads(sys.argv[sys.argv.index("--settings") + 1])
-assert s["enabledPlugins"] == {"a@x": True, "skill-router@setup-check": False}
+assert s["enabledPlugins"] == {"a@x": True, "skill-router@setup-check": False, "skill-nudge@setup-check": False}
 start = s["hooks"].get("SessionStart")
 text = open(start[0]["hooks"][0]["command"].split('"')[1]).read() if start else ""
 want = json.load(open(%r)).get(sys.argv[2], [])

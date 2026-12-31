@@ -28,7 +28,7 @@ claude plugin marketplace add anthropics/knowledge-work-plugins
 
 Then open a new Claude Code session and describe what you want. To undo, use `claude plugin disable` or `claude plugin uninstall` with the same full name.
 
-**Before you install:** except for `setup-check` and `skill-router`, these are other people's projects, fetched from their own pages. I list them, I haven't checked their code for security. Several overlap, and each takes up some of what Claude can keep in mind, so pick what you need.
+**Before you install:** except for `setup-check`, `skill-router` and `skill-nudge`, these are other people's projects, fetched from their own pages. I list them, I haven't checked their code for security. Several overlap, and each takes up some of what Claude can keep in mind, so pick what you need.
 
 ## Always included
 
@@ -36,6 +36,8 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 |---|---|---|
 | `setup-check@setup-check` | This plugin: checks a setup, and guides a first one | setup-check, start |
 | `skill-router@setup-check` | Tells Claude which skill fits which job. See [the list](plugins/skill-router/routes.md) | None |
+
+Want something smaller than the router? [`skill-nudge`](plugins/skill-nudge/README.md) only reminds Claude to use the skills you have. Use one or the other. It is not on the menu, and I use the router.
 
 ## 1. Coding
 

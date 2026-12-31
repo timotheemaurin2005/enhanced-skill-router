@@ -1,0 +1,6 @@
+{
+  "name": "skill-nudge",
+  "description": "Reminds Claude, with every message you send, to use a skill you already have when one fits.",
+  "author": { "name": "timotheemaurin2005" },
+  "license": "MIT"
+}

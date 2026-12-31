@@ -62,7 +62,7 @@ add_source() { # name, repo
   claude plugin marketplace list 2>/dev/null | grep -qw -- "$1" || claude plugin marketplace add "$2" >/dev/null 2>&1 || echo "  Could not add the source $2"
 }
 echo; echo "Getting ready..."
-add_source setup-check timotheemaurin2005/setup-check
+add_source setup-check timotheemaurin2005/enhanced-skill-router
 add_source claude-plugins-official anthropics/claude-plugins-official
 add_source knowledge-work-plugins anthropics/knowledge-work-plugins
 

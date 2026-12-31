@@ -1,14 +1,14 @@
-# Setup Check
+# Enhanced Skill Router
 
-**Find out whether your Claude Code setup fits how you work, and fix what doesn't.** Free, and made for people who don't follow AI closely.
+**Claude Code has skills it often forgets to use. This tells it which one fits each job, and gives it a better set to pick from.** Free, and made for people who don't follow AI closely.
 
 | | |
 |---|---|
-| **New to Claude Code?** | Answer 3 questions, get a small set of add-ons that suits you |
-| **Already use it?** | Get a one-minute check in plain words: is it good, and what are the 3 most useful changes, if any? |
-| **Forget which skill to use?** | The skill router picks for you. Just describe what you want |
+| **Skill router** | Describe what you want, and Claude picks the skill. It loaded a suitable one in 55% of test tasks, against 26% by default. [How that was tested](bench/README.md) |
+| **Add-on menu** | 38 add-ons in ten groups, such as coding, design, marketing and business. Install only what you need |
+| **Setup Check** | A one-minute check in plain words: does your setup fit how you work, and what are the 3 most useful changes, if any? |
 
-It looks at your memory and real usage, not at a generic list. It changes only what you say yes to.
+Setup Check looks at your memory and real usage, not at a generic list. It changes only what you say yes to.
 
 ## Install
 
@@ -18,10 +18,10 @@ No coding needed. It takes about five minutes. The install is tested on a Mac. I
 
 **2. Open the Terminal app.** On a Mac, press Command and Space, type `Terminal`, and press Enter.
 
-**3. Paste this line and press Enter.** It adds Setup Check to Claude Code.
+**3. Paste this line and press Enter.** It adds Setup Check and the skill router to Claude Code. The commands say `setup-check`, the project's first name.
 
 ```bash
-claude plugin marketplace add timotheemaurin2005/setup-check && claude plugin install setup-check@setup-check
+claude plugin marketplace add timotheemaurin2005/enhanced-skill-router && claude plugin install setup-check@setup-check && claude plugin install skill-router@setup-check
 ```
 
 **4. Type `claude` and press Enter.** Claude Code opens in the same window.
@@ -46,7 +46,7 @@ bash ~/.claude/plugins/marketplaces/setup-check/install.sh
 
 A menu asks what you want help with: coding, design, marketing, notes, data, writing, Claude itself, business, video or APIs. Type the numbers you want. When it finishes, open a new session and describe what you need in your own words.
 
-It also adds the **skill router**, so you can describe what you want without knowing any skill names. [Everything on the menu](MY-SETUP.md) is listed, with who made it.
+With the skill router, you don't need to know any skill names. [Everything on the menu](MY-SETUP.md) is listed, with who made it.
 
 **Pick one or two groups, not all of them.** Every add-on takes up some of what Claude can keep in mind. They are other people's projects and some run by themselves, so look at the list first.
 

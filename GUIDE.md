@@ -195,4 +195,4 @@ claude plugin uninstall setup-check@setup-check
 | The coach does nothing | Check that you started a new session after turning it on. It stays quiet for small tasks and questions. |
 | A suggestion looks wrong | Say why. If it is about how you work, ask Claude to remember it, so the next check knows. |
 
-Still stuck? [Open an issue](https://github.com/timotheemaurin2005/setup-check/issues). Leave out private details: reports can mention your projects.
+Still stuck? [Open an issue](https://github.com/timotheemaurin2005/enhanced-skill-router/issues). Leave out private details: reports can mention your projects.

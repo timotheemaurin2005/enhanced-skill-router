@@ -12,10 +12,13 @@ plugins_in() {
     data) echo "data@knowledge-work-plugins finance@knowledge-work-plugins" ;;
     writing) echo "humanizer@setup-check agent-reach@setup-check i-have-adhd@setup-check" ;;
     claude) echo "skill-creator@claude-plugins-official claude-code-setup@claude-plugins-official agent-sdk-dev@claude-plugins-official cowork-plugin-management@knowledge-work-plugins" ;;
+    business) echo "operations@knowledge-work-plugins product-management@knowledge-work-plugins sales-picks@setup-check" ;;
+    video) echo "hyperframes@setup-check" ;;
+    apis) echo "postman@claude-plugins-official" ;;
     *) return 1 ;;
   esac
 }
-all="coding design marketing notes data writing claude"
+all="coding design marketing notes data writing claude business video apis"
 
 command -v claude >/dev/null || { echo "Claude Code is not installed yet. Get it here, then run this again: https://code.claude.com/docs/en/overview"; exit 1; }
 
@@ -30,14 +33,17 @@ What do you want help with? The fewer you pick, the better Claude works.
   5  Data        analysis, charts, dashboards, accounts
   6  Writing     natural text, short answers, reading Reddit and YouTube
   7  Claude      make your own skills and add-ons
-  8  Everything  33 add-ons; fills a lot of Claude's memory in every session
+  8  Business    status reports, processes, product plans, sales calls
+  9  Video       make and edit videos
+  10 APIs        test and document web APIs with Postman
+  11 Everything  38 add-ons; fills a lot of Claude's memory in every session
 
 MENU
   read -r -p "Type the numbers, such as 2 3, then press Enter: " answer
   for n in ${answer//,/ }; do
     case $n in
-      [1-7]) set -- "$@" "$(echo $all | cut -d' ' -f"$n")" ;;
-      8) set -- "$@" everything ;;
+      [1-9]|10) set -- "$@" "$(echo $all | cut -d' ' -f"$n")" ;;
+      11) set -- "$@" everything ;;
       *) echo "'$n' is not on the list. Nothing was installed."; exit 1 ;;
     esac
   done

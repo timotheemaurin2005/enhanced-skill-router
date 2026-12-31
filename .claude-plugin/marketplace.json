@@ -187,6 +187,46 @@
       },
       "description": "Reads Reddit, YouTube, X and other sites.",
       "homepage": "https://github.com/Panniantong/Agent-Reach"
+    },
+    {
+      "name": "sales-picks",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "sales/skills"
+      },
+      "description": "Six of Anthropic's 36 sales skills.",
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins/tree/main/sales",
+      "strict": false,
+      "skills": [
+        "./account-research",
+        "./call-prep",
+        "./call-summary",
+        "./draft-outreach",
+        "./create-an-asset",
+        "./handle-objection"
+      ]
+    },
+    {
+      "name": "hyperframes",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/heygen-com/hyperframes.git",
+        "path": "skills"
+      },
+      "description": "Makes and edits videos.",
+      "homepage": "https://github.com/heygen-com/hyperframes",
+      "skills": [
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./reverse-any-video",
+        "./style-sampling",
+        "./figma",
+        "./slideshow",
+        "./remotion-to-hyperframes"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # My setup
 
-The plugins, skills, agents and hooks I use with Claude Code, checked on 2026-12-30. It is one person's setup, not a recommendation for everyone.
+The plugins, skills, agents and hooks I use with Claude Code, checked on 2026-12-31. It is one person's setup, not a recommendation for everyone.
 
 ## Get it
 
@@ -105,11 +105,33 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | `agent-sdk-dev@claude-plugins-official` | Starts and checks Agent SDK apps | new-sdk-app |
 | `cowork-plugin-management@knowledge-work-plugins` | Creates and adapts plugins | cowork-plugin-customizer, create-cowork-plugin |
 
+## 8. Business
+
+Added on 2026-12-31 from research into what people use Claude for. I have not used groups 8 and 9 much myself yet.
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `operations@knowledge-work-plugins` | Status reports, processes, suppliers, risks | capacity-plan, change-request, compliance-tracking, process-doc, process-optimization, risk-assessment, runbook, status-report, vendor-review |
+| `product-management@knowledge-work-plugins` | Specs, roadmaps, sprints | competitive-brief, metrics-review, product-brainstorming, roadmap-update, sprint-planning, stakeholder-update, synthesize-research, write-spec |
+| `sales-picks@setup-check` | Six of [Anthropic's 36 sales skills](https://github.com/anthropics/knowledge-work-plugins/tree/main/sales), to save room | account-research, call-prep, call-summary, create-an-asset, draft-outreach, handle-objection |
+
+## 9. Video
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `hyperframes@setup-check` | [HyperFrames](https://github.com/heygen-com/hyperframes): makes and edits videos. Needs Node.js, and FFmpeg to save the video. Sends its maker a usage note unless you say no when it asks | hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, figma, slideshow, remotion-to-hyperframes |
+
+## 10. APIs
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `postman@claude-plugins-official` | Tests, documents and imitates web APIs. Adds a short note by itself at every start. Some parts need a Postman account | ai-readiness, api-discovery, api-documentation, api-engineer, api-mocking, api-monitoring, api-simulation, api-testing, application-testing, ci-integration, cli-install, collection-schema-v3, datasets, flows, mcp-testing, performance-testing, postman-mcp-server, variables, webhook-testing, workspaces |
+
 ## Not on the menu
 
 - **Come with the Claude app**, depending on your plan: docs, docx, pdf, pptx, xlsx, google-workspace, deep-research, learn, morning, explain-usage, import-memory, consolidate-memory, built-in-browser, chrome-browser, computer-use, skill-creator, setup-claude, iphone-widget-builder, android-widget-builder. The router covers these too.
 - **`motionsites-web-builder`**: I have no record of where it came from, so there is no link. The router uses it if you have it.
-- Skill names were checked on 2026-12-30. A project may rename or add some later.
+- Skill names were checked on 2026-12-30, and groups 8 to 10 on 2026-12-31. A project may rename or add some later.
 
 ## Agents
 

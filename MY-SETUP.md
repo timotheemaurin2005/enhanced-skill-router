@@ -1,6 +1,6 @@
 # My setup
 
-The plugins, skills, agents and hooks I use with Claude Code, checked on 2026-12-31. It is one person's setup, not a recommendation for everyone.
+The plugins, skills, agents and hooks I use with Claude Code, checked on 2027-01-02. It is one person's setup, not a recommendation for everyone.
 
 ## Get it
 
@@ -28,7 +28,7 @@ claude plugin marketplace add anthropics/knowledge-work-plugins
 
 Then open a new Claude Code session and describe what you want. To undo, use `claude plugin disable` or `claude plugin uninstall` with the same full name.
 
-**Before you install:** except for `setup-check` and `skill-router`, these are other people's projects, fetched from their own pages. I list them, I haven't checked their code for security. Several overlap, and each takes up some of what Claude can keep in mind, so pick what you need.
+**Before you install:** except for `setup-check` and `skill-router`, these are other people's projects, fetched from their own pages. I list them, I haven't checked their code for security. To check one yourself, see [Safety](#14-safety). Several overlap, and each takes up some of what Claude can keep in mind, so pick what you need.
 
 ## Always included
 
@@ -45,7 +45,7 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | `superpowers@claude-plugins-official` | A full method for bigger builds. Loads a guide by itself at every start, which my copy leaves out | brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, using-git-worktrees, requesting-code-review, receiving-code-review, verification-before-completion, finishing-a-development-branch, writing-skills, diagnosing-superpowers, using-superpowers |
 | `mattpocock-skills@claude-plugins-official` | Short skills for planning, building and reviewing | ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs, grilling, handoff, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, teach, to-questionnaire, to-spec, to-tickets, triage, wait-what, wayfinder, wizard, writing-for-agents |
 | `engineering@knowledge-work-plugins` | Architecture, debugging, incidents, documents | architecture, code-review, debug, deploy-checklist, documentation, incident-response, standup, system-design, tech-debt, testing-strategy |
-| `graphify@setup-check` | [Graphify](https://github.com/Graphify-Labs/graphify): maps a project so Claude can question it | graphify |
+| `karpathy-skills@setup-check` | [Karpathy guidelines](https://github.com/multica-ai/andrej-karpathy-skills): four rules against overbuilt code, based on Andrej Karpathy's remarks. Not made by him. Does much the same job as Ponytail | karpathy-guidelines |
 | `code-review@claude-plugins-official` | Reviews a pull request | code-review |
 | `pr-review-toolkit@claude-plugins-official` | Reviews with six agents | review-pr |
 | `commit-commands@claude-plugins-official` | Commits, pushes and opens pull requests | commit, commit-push-pr, clean_gone |
@@ -73,6 +73,7 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 |---|---|---|
 | `marketing-extras@setup-check` | Seven of [Corey Haines' marketing skills](https://github.com/coreyhaines31/marketingskills) | product-marketing, launch, aso, social, marketing-ideas, customer-research, copywriting |
 | `marketing@knowledge-work-plugins` | Campaigns, content, search ranking, brand | brand-review, campaign-plan, competitive-brief, content-creation, draft-content, email-sequence, performance-report, seo-audit |
+| `postonce@setup-check` | [PostOnce](https://github.com/postoncehq/postonce-skills): plans, writes and posts to your social accounts. Needs a PostOnce account: 7 days free, then paid. A very new, small project | analyze-my-posts, broll-finder, content-calendar, help-me-post, hook-vault, long-to-posts, make-a-carousel, make-a-video, make-one-like-this, my-voice, post-everywhere, postonce, trial-reel-variations, video-check, viral-formats |
 
 ## 4. Notes
 
@@ -93,7 +94,6 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | Full name | What it does | Skills |
 |---|---|---|
 | `humanizer@setup-check` | [Humanizer](https://github.com/blader/humanizer): makes stiff text read naturally | humanizer |
-| `agent-reach@setup-check` | [Agent Reach](https://github.com/Panniantong/Agent-Reach): reads Reddit, YouTube, X and other sites | agent-reach |
 | `i-have-adhd@setup-check` | [i-have-adhd](https://github.com/ayghri/i-have-adhd): next action first, in short numbered steps | i-have-adhd |
 
 ## 7. Claude itself
@@ -120,6 +120,7 @@ Added on 2026-12-31 from research into what people use Claude for. I have not us
 | Full name | What it does | Skills |
 |---|---|---|
 | `hyperframes@setup-check` | [HyperFrames](https://github.com/heygen-com/hyperframes): makes and edits videos. Needs Node.js, and FFmpeg to save the video. Sends its maker a usage note unless you say no when it asks | hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, figma, slideshow, remotion-to-hyperframes |
+| `lemo-opuscar@setup-check` | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar): animated explainers and short films in many art styles. Needs Node.js 20 and FFmpeg 7, and downloads its style library the first time | lemo-opuscar |
 
 ## 10. APIs
 
@@ -127,11 +128,63 @@ Added on 2026-12-31 from research into what people use Claude for. I have not us
 |---|---|---|
 | `postman@claude-plugins-official` | Tests, documents and imitates web APIs. Adds a short note by itself at every start. Some parts need a Postman account | ai-readiness, api-discovery, api-documentation, api-engineer, api-mocking, api-monitoring, api-simulation, api-testing, application-testing, ci-integration, cli-install, collection-schema-v3, datasets, flows, mcp-testing, performance-testing, postman-mcp-server, variables, webhook-testing, workspaces |
 
+## 11. Research
+
+Added on 2027-01-02: everything in groups 11 to 14 except Agent Reach and Graphify, plus PostOnce, Lemo-Opuscar and the Karpathy guidelines. I have not used most of them much yet.
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `agent-reach@setup-check` | [Agent Reach](https://github.com/Panniantong/Agent-Reach): reads Reddit, YouTube, X and other sites | agent-reach |
+| `graphify@setup-check` | [Graphify](https://github.com/Graphify-Labs/graphify): maps a project so Claude can question it | graphify |
+| `last30days@setup-check` | [Last 30 Days](https://github.com/mvanhorn/last30days-skill): what people said about a topic this month on Reddit, Hacker News, GitHub and more. Needs Python 3.12. It may ask to use the sign-ins saved in your browser: you can say no and still use it. Keeps a copy of each finished brief on your computer | last30days |
+| `career-ops@setup-check` | [Career Ops](https://github.com/career-ops-hq/career-ops): finds job ads, scores them, adapts your CV. Never applies for you. Needs Node.js, and downloads extra parts at the first start | career-ops |
+| `rea@setup-check` | [REA](https://github.com/morluto/rea): works out how an app is built inside. For developers, on software you own or may examine. Needs Node.js 22.23 or later | reverse-engineer-anything |
+
+## 12. Education
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `socratic-tutor@setup-check` | [Socratic Tutor](https://github.com/janestreet/agent_skills) by Jane Street: teaches any topic by asking questions, one at a time, and tests you at the end | socratic-tutor |
+| `understand-anything@setup-check` | [Understand Anything](https://github.com/KnowifyLab/Understand-Anything): turns a project or notes into a map you can click through. The first run can use a lot of your allowance. Runs small checks by itself, and looks for updates on GitHub | understand, understand-chat, understand-dashboard, understand-diff, understand-domain, understand-explain, understand-figma, understand-knowledge, understand-onboard, understand-publish |
+| `learn-codebase@setup-check` | [Learn Codebase](https://github.com/ktaletsk/learn-codebase): quizzes you on code until you understand it. You start it yourself by typing its name | learn-codebase |
+
+Two more you may already have: `learn` comes with the Claude app, and `teach` comes with `mattpocock-skills`.
+
+## 13. Tokens
+
+Tokens are the small pieces of text that Claude reads and writes. They count towards your usage limit.
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `caveman@setup-check` | [Caveman](https://github.com/JuliusBrussee/caveman): very short, blunt answers when you ask for them. Only that one skill, without the parts that run by themselves | caveman |
+| `headroom@setup-check` | [Headroom](https://github.com/headroomlabs-ai/headroom): helps developers shrink what their own app sends to an AI. Does not shrink your Claude chats | headroom |
+
+**Free tokens:** [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) is a separate program, not an add-on, so the menu cannot install it. It joins the free offers of many AI companies in one place. Before you try it:
+- You sign up with each company yourself. Free offers have limits and can change.
+- Its makers say it is for personal experiments only, and some companies' terms do not fit this use. Read them first.
+- The models are not Claude and are often weaker, even where a name says Claude.
+- Your text goes to those companies. Do not use it for anything private.
+
+## 14. Safety
+
+| Full name | What it does | Skills |
+|---|---|---|
+| `skillspector@setup-check` | [SkillSpector](https://github.com/NVIDIA/SkillSpector) by NVIDIA: checks a skill for dangerous instructions before you install it, like a virus scanner. Needs one extra program, see below | skill-inspector |
+
+SkillSpector needs its own program. If you have [uv](https://docs.astral.sh/uv/getting-started/installation/), paste this:
+
+```bash
+uv tool install --python 3.13 skillspector
+```
+
+Then ask Claude "is this skill safe to install?" with the link. A clean result is a good sign, not a promise, and it sometimes warns about harmless skills.
+
 ## Not on the menu
 
 - **Come with the Claude app**, depending on your plan: docs, docx, pdf, pptx, xlsx, google-workspace, deep-research, learn, morning, explain-usage, import-memory, consolidate-memory, built-in-browser, chrome-browser, computer-use, skill-creator, setup-claude, iphone-widget-builder, android-widget-builder. The router covers these too.
 - **`motionsites-web-builder`**: I have no record of where it came from, so there is no link. The router uses it if you have it.
-- Skill names were checked on 2026-12-30, and groups 8 to 10 on 2026-12-31. A project may rename or add some later.
+- **[ECC](https://github.com/affaan-m/ECC)** (Everything Claude Code): about 330 skills, and some 30 actions that run by themselves. It is a whole setup of its own, so it would crowd out everything here. Try it alone, not next to these.
+- Skill names were checked on 2026-12-30, groups 8 to 10 on 2026-12-31, and the newest add-ons on 2027-01-02. A project may rename or add some later.
 
 ## Agents
 

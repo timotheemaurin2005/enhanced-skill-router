@@ -36,7 +36,7 @@ Follow the [install steps](README.md#install), start a new session, and type `/s
 
 1. **It looks** at what you already have.
 2. **It asks 3 questions**: what you do most, which apps or files that involves and whether any of it is confidential, and what annoys you. Everyday words are fine.
-3. **It suggests up to 5 things.** The core set is remembering your answers, tools for Word, PDF, Excel and PowerPoint files if you use them, the skill router and the coach. The rest comes from the [repo log](REPOS.md) and the plugin catalogs, only where it serves something you said.
+3. **It suggests up to 5 things.** The core set is remembering your answers, tools for Word, PDF, Excel and PowerPoint files if you use them, the skill router, the coach, and a safety check for new add-ons. The rest comes from the [repo log](REPOS.md) and the plugin catalogs, only where it serves something you said.
 4. **You choose.** Say yes to all, or give the numbers you want. Nothing is installed before that.
 5. **You start.** Open a new session, because add-ons load at the start, and paste the first message it gives you.
 

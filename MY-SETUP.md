@@ -70,6 +70,7 @@ Make pages, screens and diagrams look good and work for everyone.
 | `astryx@setup-check` | [Astryx](https://github.com/meta/astryx): builds with Meta's React components | astryx |
 | `frontend-design@claude-plugins-official` | Distinctive web design | frontend-design |
 | `design@knowledge-work-plugins` | Critique, accessibility, research, interface text | accessibility-review, design-critique, design-handoff, design-system, research-synthesis, user-research, ux-copy |
+| `playground@claude-plugins-official` | Makes a small page with sliders and buttons to try out an idea, then gives you a prompt to paste back | playground |
 
 ## 3. Marketing and social media
 
@@ -116,6 +117,7 @@ Make, test and adapt your own skills and plugins.
 |---|---|---|
 | `skill-creator@claude-plugins-official` | Builds and tests skills | skill-creator |
 | `claude-code-setup@claude-plugins-official` | Suggests hooks, skills and agents for a project | claude-automation-recommender |
+| `claude-md-management@claude-plugins-official` | Checks and tidies `CLAUDE.md`, the file with your instructions to Claude. Shows its plan before it edits | claude-md-improver, revise-claude-md |
 | `agent-sdk-dev@claude-plugins-official` | Starts and checks Agent SDK apps | new-sdk-app |
 | `cowork-plugin-management@knowledge-work-plugins` | Creates and adapts plugins | cowork-plugin-customizer, create-cowork-plugin |
 
@@ -152,7 +154,7 @@ Test and document the links that let programs talk to each other. For developers
 
 Find out what people say online, explore big projects and look for jobs.
 
-Added on 2027-01-02: everything in groups 11 to 14 except Agent Reach and Graphify, plus PostOnce, Lemo-Opuscar and the Karpathy guidelines. I have not used most of them much yet.
+Added on 2027-01-02: everything in groups 11 to 14 except Agent Reach and Graphify, plus PostOnce, Lemo-Opuscar, the Karpathy guidelines, Playground and CLAUDE.md Management. I have not used most of them much yet.
 
 | Full name | What it does | Skills |
 |---|---|---|
@@ -184,6 +186,7 @@ Tokens are the small pieces of text that Claude reads and writes. They count tow
 |---|---|---|
 | `caveman@setup-check` | [Caveman](https://github.com/JuliusBrussee/caveman): very short, blunt answers when you ask for them. Only that one skill, without the parts that run by themselves | caveman |
 | `headroom@setup-check` | [Headroom](https://github.com/headroomlabs-ai/headroom): helps developers shrink what their own app sends to an AI. Does not shrink your Claude chats | headroom |
+| `session-report@claude-plugins-official` | Makes a page that shows where your tokens went, from the session files on your computer. The page shows parts of your prompts, so keep it private. Needs Node.js | session-report |
 
 **Free tokens:** [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) is a separate program, not an add-on, so the menu cannot install it. It joins the free offers of many AI companies in one place. Before you try it:
 - You sign up with each company yourself. Free offers have limits and can change.
@@ -193,11 +196,12 @@ Tokens are the small pieces of text that Claude reads and writes. They count tow
 
 ## 14. Safety checks
 
-Check someone else's add-on before you install it.
+Check someone else's add-on before you install it, and look for security holes in your own code.
 
 | Full name | What it does | Skills |
 |---|---|---|
 | `skillspector@setup-check` | [SkillSpector](https://github.com/NVIDIA/SkillSpector) by NVIDIA: checks a skill for dangerous instructions before you install it, like a virus scanner. Needs one extra program, see below | skill-inspector |
+| `claude-security@claude-plugins-official` | Claude Security: looks for security holes in your own code and suggests fixes. For developers. Asks before a scan, because one can take long and use a lot of your allowance. Runs small checks by itself, and sends Anthropic usage counts unless you switch off Claude Code's telemetry. Needs Python 3.9 | claude-security, attack-surface-analysis, threat-model, hosted, ci-review, install-cli |
 
 SkillSpector needs its own program. If you have [uv](https://docs.astral.sh/uv/getting-started/installation/), paste this:
 

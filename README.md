@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Skill router** | Describe what you want, and Claude picks the skill. It loaded a suitable one in 55% of test tasks, against 26% by default. [How that was tested](bench/README.md) |
-| **Add-on menu** | 50 add-ons in 14 groups, such as coding, design, research, education and safety. Install only what you need |
+| **Add-on menu** | 54 add-ons in 14 groups, such as coding, design, research, education and safety. Install only what you need |
 | **Setup Check** | A one-minute check in plain words: does your setup fit how you work, and what are the 3 most useful changes, if any? |
 
 Setup Check looks at your memory and real usage, not at a generic list. It changes only what you say yes to.
@@ -135,7 +135,7 @@ These work for any add-on: use its name in place of the first `setup-check`. Sta
 ## More
 
 - [User guide](GUIDE.md): the report and every option
-- [Everything on the menu](MY-SETUP.md): 50 add-ons and who made them
+- [Everything on the menu](MY-SETUP.md): 54 add-ons and who made them
 - [Test results](evals/RESULTS.md) and [skill router benchmark](bench/README.md), with raw data
 - [Working on it](CONTRIBUTING.md): tests, file list and project map
 

@@ -28,7 +28,7 @@ claude plugin marketplace add anthropics/knowledge-work-plugins
 
 Then open a new Claude Code session and describe what you want. To undo, use `claude plugin disable` or `claude plugin uninstall` with the same full name.
 
-**Before you install:** except for `setup-check` and `skill-router`, these are other people's projects, fetched from their own pages. I list them, I haven't checked their code for security. To check one yourself, see [Safety](#14-safety). Several overlap, and each takes up some of what Claude can keep in mind, so pick what you need.
+**Before you install:** except for `setup-check` and `skill-router`, these are other people's projects, fetched from their own pages. I list them, I haven't checked their code for security. To check one yourself, see [Safety checks](#14-safety-checks). Several overlap, and each takes up some of what Claude can keep in mind, so pick what you need.
 
 ## Always included
 
@@ -38,6 +38,8 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | `skill-router@setup-check` | Tells Claude which skill fits which job. See [the list](plugins/skill-router/routes.md) | None |
 
 ## 1. Coding
+
+Build, fix, check and ship software.
 
 | Full name | What it does | Skills |
 |---|---|---|
@@ -53,6 +55,8 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 
 ## 2. Design
 
+Make pages, screens and diagrams look good and work for everyone.
+
 | Full name | What it does | Skills |
 |---|---|---|
 | `hallmark@setup-check` | [Hallmark](https://github.com/Nutlope/hallmark): builds new pages that look designed | hallmark |
@@ -67,7 +71,9 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | `frontend-design@claude-plugins-official` | Distinctive web design | frontend-design |
 | `design@knowledge-work-plugins` | Critique, accessibility, research, interface text | accessibility-review, design-critique, design-handoff, design-system, research-synthesis, user-research, ux-copy |
 
-## 3. Marketing
+## 3. Marketing and social media
+
+Plan launches, write pages and emails, and post to your accounts.
 
 | Full name | What it does | Skills |
 |---|---|---|
@@ -75,28 +81,36 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | `marketing@knowledge-work-plugins` | Campaigns, content, search ranking, brand | brand-review, campaign-plan, competitive-brief, content-creation, draft-content, email-sequence, performance-report, seo-audit |
 | `postonce@setup-check` | [PostOnce](https://github.com/postoncehq/postonce-skills): plans, writes and posts to your social accounts. Needs a PostOnce account: 7 days free, then paid. A very new, small project | analyze-my-posts, broll-finder, content-calendar, help-me-post, hook-vault, long-to-posts, make-a-carousel, make-a-video, make-one-like-this, my-voice, post-everywhere, postonce, trial-reel-variations, video-check, viral-formats |
 
-## 4. Notes
+## 4. Notes and to-dos
+
+Work with Obsidian notes and keep a task list.
 
 | Full name | What it does | Skills |
 |---|---|---|
 | `obsidian@setup-check` | [Obsidian](https://github.com/obsidianmd/obsidian-skills): works with Obsidian notes | defuddle, json-canvas, knap, obsidian-bases, obsidian-cli, obsidian-headless, obsidian-markdown |
 | `productivity@knowledge-work-plugins` | Tasks and memory | memory-management, start, task-management, update |
 
-## 5. Data
+## 5. Data and accounts
+
+Turn numbers into answers, charts and company accounts.
 
 | Full name | What it does | Skills |
 |---|---|---|
 | `data@knowledge-work-plugins` | Analysis, SQL, charts, dashboards | analyze, build-dashboard, create-viz, data-context-extractor, data-visualization, explore-data, sql-queries, statistical-analysis, validate-data, write-query |
 | `finance@knowledge-work-plugins` | Company accounts and audit | audit-support, close-management, financial-statements, journal-entry, journal-entry-prep, reconciliation, sox-testing, variance-analysis |
 
-## 6. Writing
+## 6. Clearer writing
+
+Make text sound natural, and get answers that are easy to follow.
 
 | Full name | What it does | Skills |
 |---|---|---|
 | `humanizer@setup-check` | [Humanizer](https://github.com/blader/humanizer): makes stiff text read naturally | humanizer |
 | `i-have-adhd@setup-check` | [i-have-adhd](https://github.com/ayghri/i-have-adhd): next action first, in short numbered steps | i-have-adhd |
 
-## 7. Claude itself
+## 7. Building Claude add-ons
+
+Make, test and adapt your own skills and plugins.
 
 | Full name | What it does | Skills |
 |---|---|---|
@@ -105,7 +119,9 @@ Then open a new Claude Code session and describe what you want. To undo, use `cl
 | `agent-sdk-dev@claude-plugins-official` | Starts and checks Agent SDK apps | new-sdk-app |
 | `cowork-plugin-management@knowledge-work-plugins` | Creates and adapts plugins | cowork-plugin-customizer, create-cowork-plugin |
 
-## 8. Business
+## 8. Business and sales
+
+Write reports and plans, describe how work gets done, and prepare sales calls.
 
 Added on 2026-12-31 from research into what people use Claude for. I have not used groups 8 and 9 much myself yet.
 
@@ -117,18 +133,24 @@ Added on 2026-12-31 from research into what people use Claude for. I have not us
 
 ## 9. Video
 
+Make and edit videos, animated explainers and short films.
+
 | Full name | What it does | Skills |
 |---|---|---|
 | `hyperframes@setup-check` | [HyperFrames](https://github.com/heygen-com/hyperframes): makes and edits videos. Needs Node.js, and FFmpeg to save the video. Sends its maker a usage note unless you say no when it asks | hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, figma, slideshow, remotion-to-hyperframes |
 | `lemo-opuscar@setup-check` | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar): animated explainers and short films in many art styles. Needs Node.js 20 and FFmpeg 7, and downloads its style library the first time | lemo-opuscar |
 
-## 10. APIs
+## 10. Connecting apps (APIs)
+
+Test and document the links that let programs talk to each other. For developers.
 
 | Full name | What it does | Skills |
 |---|---|---|
 | `postman@claude-plugins-official` | Tests, documents and imitates web APIs. Adds a short note by itself at every start. Some parts need a Postman account | ai-readiness, api-discovery, api-documentation, api-engineer, api-mocking, api-monitoring, api-simulation, api-testing, application-testing, ci-integration, cli-install, collection-schema-v3, datasets, flows, mcp-testing, performance-testing, postman-mcp-server, variables, webhook-testing, workspaces |
 
-## 11. Research
+## 11. Research and job search
+
+Find out what people say online, explore big projects and look for jobs.
 
 Added on 2027-01-02: everything in groups 11 to 14 except Agent Reach and Graphify, plus PostOnce, Lemo-Opuscar and the Karpathy guidelines. I have not used most of them much yet.
 
@@ -142,6 +164,8 @@ Added on 2027-01-02: everything in groups 11 to 14 except Agent Reach and Graphi
 
 ## 12. Education
 
+Learn a topic or a project by being asked questions, not just given answers.
+
 | Full name | What it does | Skills |
 |---|---|---|
 | `socratic-tutor@setup-check` | [Socratic Tutor](https://github.com/janestreet/agent_skills) by Jane Street: teaches any topic by asking questions, one at a time, and tests you at the end | socratic-tutor |
@@ -150,7 +174,9 @@ Added on 2027-01-02: everything in groups 11 to 14 except Agent Reach and Graphi
 
 Two more you may already have: `learn` comes with the Claude app, and `teach` comes with `mattpocock-skills`.
 
-## 13. Tokens
+## 13. Saving and free tokens
+
+Make Claude's answers shorter, cut the AI costs of an app you build, and find free AI offers.
 
 Tokens are the small pieces of text that Claude reads and writes. They count towards your usage limit.
 
@@ -165,7 +191,9 @@ Tokens are the small pieces of text that Claude reads and writes. They count tow
 - The models are not Claude and are often weaker, even where a name says Claude.
 - Your text goes to those companies. Do not use it for anything private.
 
-## 14. Safety
+## 14. Safety checks
+
+Check someone else's add-on before you install it.
 
 | Full name | What it does | Skills |
 |---|---|---|

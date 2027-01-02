@@ -30,21 +30,21 @@ if [ $# -eq 0 ]; then
   cat <<'MENU'
 What do you want help with? The fewer you pick, the better Claude works.
 
-  1  Coding      build, fix, review and ship code
-  2  Design      pages, screens and diagrams
-  3  Marketing   launches, social posts, pages, emails, search
-  4  Notes       Obsidian notes and to-do lists
-  5  Data        analysis, charts, dashboards, accounts
-  6  Writing     natural text, short answers
-  7  Claude      make your own skills and add-ons
-  8  Business    status reports, processes, product plans, sales calls
-  9  Video       make and edit videos, animated explainers
-  10 APIs        test and document web APIs with Postman
-  11 Research    Reddit and YouTube, the last 30 days, job ads, project maps
-  12 Education   learn a topic or a project by being asked questions
-  13 Tokens      very short answers, smaller AI bills for your own app
-  14 Safety      check a skill before you install it
-  15 Everything  50 add-ons; fills a lot of Claude's memory in every session
+  1  Coding                build, fix, review and ship code
+  2  Design                pages, screens and diagrams
+  3  Marketing and social  launches, social posts, pages, emails, search
+  4  Notes and to-dos      Obsidian notes and task lists
+  5  Data and accounts     analysis, charts, dashboards, company accounts
+  6  Clearer writing       natural text, short answers
+  7  Claude add-ons        make your own skills and plugins
+  8  Business and sales    status reports, processes, product plans, sales calls
+  9  Video                 make and edit videos, animated explainers
+  10 Connecting apps       test and document web APIs with Postman
+  11 Research and jobs     Reddit and YouTube, the last 30 days, job ads, project maps
+  12 Education             learn a topic or a project by being asked questions
+  13 Saving tokens         very short answers, smaller AI bills for your own app
+  14 Safety checks         check a skill before you install it
+  15 Everything            50 add-ons; fills a lot of Claude's memory in every session
 
 MENU
   read -r -p "Type the numbers, such as 2 3, then press Enter: " answer

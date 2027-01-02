@@ -33,6 +33,7 @@ claude plugin eval . --runs 1 --scaffold --allow-tools Bash
 | `bench/` | [Tests of the skill router](bench/README.md), with the raw results |
 | `.claude-plugin/marketplace.json` | Where each add-on is fetched from |
 | `scripts/refresh_repos.py` | The refresh every Monday and Thursday, run by GitHub Actions |
+| `scripts/find_skills.py` | Finds projects that are new on skills.sh, awesome-claude-code and Anthropic's list, and checks that every skill in `MY-SETUP.md` still exists. Changes no repo file |
 
 To suggest a repo for the log, open an issue saying what it does and who it helps.
 

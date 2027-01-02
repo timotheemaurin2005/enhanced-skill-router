@@ -24,7 +24,7 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(listed, set(re.findall(r"[\w-]+@(?:setup-check|claude-plugins-official|knowledge-work-plugins)", script)))
         market = {p["name"] for p in json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]}
         self.assertEqual(market, {name for name, source, _ in ROWS if source == "setup-check"})
-        self.assertEqual(int(re.search(r"Everything  (\d+) add-ons", script).group(1)), len(ROWS) - 2)
+        self.assertEqual(int(re.search(r"Everything +(\d+) add-ons", script).group(1)), len(ROWS) - 2)
 
     def test_wrong_group_installs_nothing(self):
         run = subprocess.run(["bash", str(ROOT / "install.sh"), "nonsense"], capture_output=True, text=True,

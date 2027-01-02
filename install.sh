@@ -5,20 +5,24 @@ export CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=${CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS:-60
 
 plugins_in() {
   case $1 in
-    coding) echo "ponytail@setup-check superpowers@claude-plugins-official mattpocock-skills@claude-plugins-official engineering@knowledge-work-plugins graphify@setup-check code-review@claude-plugins-official pr-review-toolkit@claude-plugins-official commit-commands@claude-plugins-official playwright@claude-plugins-official" ;;
+    coding) echo "ponytail@setup-check superpowers@claude-plugins-official mattpocock-skills@claude-plugins-official engineering@knowledge-work-plugins karpathy-skills@setup-check code-review@claude-plugins-official pr-review-toolkit@claude-plugins-official commit-commands@claude-plugins-official playwright@claude-plugins-official" ;;
     design) echo "hallmark@setup-check unslop@setup-check impeccable@setup-check ui-ux-pro-max@setup-check diagram-design@setup-check taste@setup-check hairline@setup-check 21st@setup-check astryx@setup-check frontend-design@claude-plugins-official design@knowledge-work-plugins" ;;
-    marketing) echo "marketing-extras@setup-check marketing@knowledge-work-plugins" ;;
+    marketing) echo "marketing-extras@setup-check marketing@knowledge-work-plugins postonce@setup-check" ;;
     notes) echo "obsidian@setup-check productivity@knowledge-work-plugins" ;;
     data) echo "data@knowledge-work-plugins finance@knowledge-work-plugins" ;;
-    writing) echo "humanizer@setup-check agent-reach@setup-check i-have-adhd@setup-check" ;;
+    writing) echo "humanizer@setup-check i-have-adhd@setup-check" ;;
     claude) echo "skill-creator@claude-plugins-official claude-code-setup@claude-plugins-official agent-sdk-dev@claude-plugins-official cowork-plugin-management@knowledge-work-plugins" ;;
     business) echo "operations@knowledge-work-plugins product-management@knowledge-work-plugins sales-picks@setup-check" ;;
-    video) echo "hyperframes@setup-check" ;;
+    video) echo "hyperframes@setup-check lemo-opuscar@setup-check" ;;
     apis) echo "postman@claude-plugins-official" ;;
+    research) echo "agent-reach@setup-check graphify@setup-check last30days@setup-check career-ops@setup-check rea@setup-check" ;;
+    education) echo "socratic-tutor@setup-check understand-anything@setup-check learn-codebase@setup-check" ;;
+    tokens) echo "caveman@setup-check headroom@setup-check" ;;
+    safety) echo "skillspector@setup-check" ;;
     *) return 1 ;;
   esac
 }
-all="coding design marketing notes data writing claude business video apis"
+all="coding design marketing notes data writing claude business video apis research education tokens safety"
 
 command -v claude >/dev/null || { echo "Claude Code is not installed yet. Get it here, then run this again: https://code.claude.com/docs/en/overview"; exit 1; }
 
@@ -28,22 +32,26 @@ What do you want help with? The fewer you pick, the better Claude works.
 
   1  Coding      build, fix, review and ship code
   2  Design      pages, screens and diagrams
-  3  Marketing   launches, posts, pages, emails, search
+  3  Marketing   launches, social posts, pages, emails, search
   4  Notes       Obsidian notes and to-do lists
   5  Data        analysis, charts, dashboards, accounts
-  6  Writing     natural text, short answers, reading Reddit and YouTube
+  6  Writing     natural text, short answers
   7  Claude      make your own skills and add-ons
   8  Business    status reports, processes, product plans, sales calls
-  9  Video       make and edit videos
+  9  Video       make and edit videos, animated explainers
   10 APIs        test and document web APIs with Postman
-  11 Everything  38 add-ons; fills a lot of Claude's memory in every session
+  11 Research    Reddit and YouTube, the last 30 days, job ads, project maps
+  12 Education   learn a topic or a project by being asked questions
+  13 Tokens      very short answers, smaller AI bills for your own app
+  14 Safety      check a skill before you install it
+  15 Everything  50 add-ons; fills a lot of Claude's memory in every session
 
 MENU
   read -r -p "Type the numbers, such as 2 3, then press Enter: " answer
   for n in ${answer//,/ }; do
     case $n in
-      [1-9]|10) set -- "$@" "$(echo $all | cut -d' ' -f"$n")" ;;
-      11) set -- "$@" everything ;;
+      [1-9]|1[0-4]) set -- "$@" "$(echo $all | cut -d' ' -f"$n")" ;;
+      15) set -- "$@" everything ;;
       *) echo "'$n' is not on the list. Nothing was installed."; exit 1 ;;
     esac
   done

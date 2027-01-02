@@ -23,7 +23,7 @@
 
 **Why the router stays as it is for now:** rule 1 says to replace the list with the reminder. The author kept the list because it carries their choice of skill for each job. It cost about 1,650 tokens per session, against about 60 for the reminder.
 
-**The list has grown since.** The benchmark used the 945-word version. Video, product, operations, sales and API routes were added afterwards, which makes it 1,163 words, about 2,100 tokens. The router eval was rerun and passed. The benchmark was not.
+**The list has grown since.** The benchmark used the 945-word version. Video, product, operations, sales and API routes were added afterwards, then research, education, social posting and safety ones, which makes it 1,393 words, about 2,500 tokens. The router eval was rerun and passed on the 1,163-word version, and has not been rerun since. The benchmark was not rerun.
 
 ## Check it yourself
 

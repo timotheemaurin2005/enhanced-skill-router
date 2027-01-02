@@ -24,7 +24,7 @@ claude plugin marketplace add timotheemaurin2005/enhanced-skill-router && claude
 
 ## What it does to your sessions
 
-- **What it adds:** the plain text in [routes.md](https://github.com/timotheemaurin2005/enhanced-skill-router/blob/main/plugins/skill-router/routes.md), about 2,100 tokens. You can read all of it before you install.
+- **What it adds:** the plain text in [routes.md](https://github.com/timotheemaurin2005/enhanced-skill-router/blob/main/plugins/skill-router/routes.md), about 2,500 tokens. You can read all of it before you install.
 - **When:** at the start of a new session, after `/clear`, and after a long conversation is shortened. A hook, which is a command Claude Code runs by itself, prints the file.
 - **What changes:** Claude is asked to load a fitting skill without waiting for you to name it. Many of the skills on the list are made by other people. The list is the author's own choice, and nobody paid to be on it.
 - **What stays the same:** your instructions and your project's own rules come first. The list tells Claude not to send, post, publish or pay for anything without your yes.

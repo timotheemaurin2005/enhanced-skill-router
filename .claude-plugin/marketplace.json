@@ -227,6 +227,134 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "karpathy-skills",
+      "source": {
+        "source": "github",
+        "repo": "multica-ai/andrej-karpathy-skills"
+      },
+      "description": "Four rules against overbuilt code.",
+      "homepage": "https://github.com/multica-ai/andrej-karpathy-skills"
+    },
+    {
+      "name": "postonce",
+      "source": {
+        "source": "github",
+        "repo": "postoncehq/postonce-skills"
+      },
+      "description": "Plans, writes and posts to social accounts. Needs a PostOnce account.",
+      "homepage": "https://github.com/postoncehq/postonce-skills"
+    },
+    {
+      "name": "lemo-opuscar",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+        "path": "plugin"
+      },
+      "description": "Makes animated explainers and short films.",
+      "homepage": "https://github.com/lemomo-ai/lemo-opuscar"
+    },
+    {
+      "name": "last30days",
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill"
+      },
+      "description": "What people said about a topic in the last 30 days.",
+      "homepage": "https://github.com/mvanhorn/last30days-skill"
+    },
+    {
+      "name": "career-ops",
+      "source": {
+        "source": "github",
+        "repo": "career-ops-hq/career-ops"
+      },
+      "description": "Finds and scores job ads, and adapts your CV.",
+      "homepage": "https://github.com/career-ops-hq/career-ops"
+    },
+    {
+      "name": "rea",
+      "source": {
+        "source": "npm",
+        "package": "rea-agents"
+      },
+      "description": "Works out how an app is built inside.",
+      "homepage": "https://github.com/morluto/rea"
+    },
+    {
+      "name": "socratic-tutor",
+      "source": {
+        "source": "github",
+        "repo": "janestreet/agent_skills"
+      },
+      "description": "Teaches any topic by asking questions.",
+      "homepage": "https://github.com/janestreet/agent_skills",
+      "strict": false,
+      "skills": [
+        "./socratic-tutor"
+      ]
+    },
+    {
+      "name": "understand-anything",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/KnowifyLab/Understand-Anything.git",
+        "path": "understand-anything-plugin"
+      },
+      "description": "Turns a project into a map you can click through.",
+      "homepage": "https://github.com/KnowifyLab/Understand-Anything"
+    },
+    {
+      "name": "learn-codebase",
+      "source": {
+        "source": "github",
+        "repo": "ktaletsk/learn-codebase"
+      },
+      "description": "Quizzes you on code until you understand it.",
+      "homepage": "https://github.com/ktaletsk/learn-codebase",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/JuliusBrussee/caveman.git",
+        "path": "skills/caveman"
+      },
+      "description": "Very short answers when you ask for them.",
+      "homepage": "https://github.com/JuliusBrussee/caveman",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "headroom",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/headroomlabs-ai/headroom.git",
+        "path": "plugins/headroom-skill"
+      },
+      "description": "Helps developers shrink what their app sends to an AI.",
+      "homepage": "https://github.com/headroomlabs-ai/headroom"
+    },
+    {
+      "name": "skillspector",
+      "source": {
+        "source": "github",
+        "repo": "NVIDIA/SkillSpector"
+      },
+      "description": "Checks a skill for dangerous instructions before you install it.",
+      "homepage": "https://github.com/NVIDIA/SkillSpector",
+      "strict": false,
+      "skills": [
+        "./skills/skill-inspector"
+      ]
     }
   ]
 }
